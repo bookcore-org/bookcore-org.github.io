@@ -7,7 +7,7 @@
 
 	let { children }: { children: Snippet } = $props();
 
-	// What BookCore is, then getting it, then help, then who is behind it
+	// What BookCore is, then getting it, then help and who is behind it
 	const main = [
 		{ to: '/features', name: m.nav_features() },
 		{ to: '/apps', name: m.nav_apps() },
@@ -15,10 +15,9 @@
 		{ to: '/demo', name: m.nav_demo() },
 		{ to: '/install', name: m.nav_install() },
 		{ to: '/docs', name: m.nav_docs() },
-		{ to: '/support', name: m.nav_support() },
-		{ to: '/about', name: m.nav_about() },
 		{ to: '/privacy', name: m.nav_privacy() },
-		{ to: SOURCE, name: m.nav_source() }
+		{ to: '/support', name: m.nav_support() },
+		{ to: '/about', name: m.nav_about() }
 	];
 	const here = (to: string) => (page.url.pathname === to ? 'page' : undefined);
 </script>
@@ -36,6 +35,7 @@
 				{#each main as { to, name } (to)}
 					<li><a href={to} aria-current={here(to)}>{name}</a></li>
 				{/each}
+				<li class="apart"><a href={SOURCE}>{m.nav_source()}</a></li>
 			</ul>
 		</nav>
 	</div>
@@ -82,9 +82,25 @@
 	ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1.5rem;
-		padding: 0;
+		--gap: 1.5rem;
+		gap: 0 var(--gap);
+		margin-inline: -6px;
+		padding: 0 6px;
 		list-style: none;
+		/* Hides the divider when its link starts a line */
+		overflow-x: clip;
+	}
+	.apart {
+		position: relative;
+	}
+	.apart::before {
+		content: '';
+		position: absolute;
+		left: calc(-0.5 * var(--gap) - 1px);
+		top: 50%;
+		height: 1.1em;
+		border-left: 1px solid var(--soft);
+		translate: 0 -50%;
 	}
 	nav a {
 		display: flex;
@@ -104,7 +120,7 @@
 	}
 	@media (width < 40rem) {
 		header ul {
-			gap: 0 0.85rem;
+			--gap: 0.85rem;
 			font-size: 1rem;
 		}
 	}
