@@ -1,0 +1,87 @@
+/* The colors and type of BookCore's web app (web/src/app.css in the bookcore repository) */
+@font-face {
+	font-family: 'Source Sans 3';
+	src: url('/fonts/SourceSans3VF-Upright.woff2') format('woff2');
+	font-weight: 200 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: dark;
+	--accent: #e67e22;
+	--accent-hover: #f39c12;
+	--page: #2b2b2b;
+	--bar: #232323;
+	--rail: #373838;
+	--line: #4a4a4a;
+	--text: #e5e7eb;
+	--soft: #c4c4c4;
+	--on-accent: #1a1a1a;
+	--wide: 68rem;
+	--edge: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	scroll-padding-top: 1.5rem;
+}
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--text);
+	font:
+		400 1.125rem/1.55 'Source Sans 3',
+		system-ui,
+		sans-serif;
+}
+h1,
+h2,
+p,
+ul {
+	margin: 0;
+}
+h1 {
+	font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+	font-weight: 650;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+h2 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+p,
+li {
+	overflow-wrap: anywhere;
+}
+a {
+	color: var(--accent);
+	text-underline-offset: 0.18em;
+}
+a:hover {
+	color: var(--accent-hover);
+}
+/* BookCore's name, in the colors of its logo */
+.name {
+	color: #fff;
+}
+.name > span {
+	color: #ff7f00;
+}
+:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 3px;
+}
+.inner {
+	max-width: calc(var(--wide) + 2 * var(--edge));
+	margin-inline: auto;
+	padding-inline: var(--edge);
+}

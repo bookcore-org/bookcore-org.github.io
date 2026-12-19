@@ -1,0 +1,11 @@
+node_modules
+.svelte-kit
+build
+test-results
+playwright-report
+.DS_Store
+.claude
+
+# Made by the build
+/src/lib/paraglide
+/project.inlang/cache

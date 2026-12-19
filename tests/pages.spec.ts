@@ -1,0 +1,75 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const pages = [
+	'/',
+	'/features',
+	'/apps',
+	'/demo',
+	'/install',
+	'/docs',
+	'/plugins',
+	'/privacy',
+	'/support',
+	'/about',
+	'/help/reaching-bookcore-from-outside'
+];
+const sizes = { wide: { width: 1280, height: 900 }, phone: { width: 375, height: 812 }, narrow: { width: 320, height: 640 } };
+
+for (const [size, viewport] of Object.entries(sizes)) {
+	for (const path of pages) {
+		test(`${path} at ${size} width`, async ({ page, request, baseURL }) => {
+			const outside: string[] = [];
+			page.on('request', (asked) => {
+				if (!asked.url().startsWith(baseURL!)) outside.push(asked.url());
+			});
+			const missing: string[] = [];
+			page.on('response', (answer) => {
+				if (!answer.ok()) missing.push(`${answer.status()} ${answer.url()}`);
+			});
+			await page.setViewportSize(viewport);
+			const answer = await page.goto(path, { waitUntil: 'networkidle' });
+			expect(answer?.status()).toBe(200);
+			await expect(page.locator('meta[name="darkreader-lock"]')).toHaveCount(1);
+			await page.screenshot({ path: `test-results/shots/${size}${path.replaceAll('/', '_')}.png`, fullPage: true });
+
+			const found = await new AxeBuilder({ page })
+				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+				.analyze();
+			expect(found.violations.map(({ id, nodes }) => [id, nodes.map((node) => node.html)])).toEqual([]);
+
+			const names = await page.evaluate(() => {
+				const body = document.body.cloneNode(true) as HTMLElement;
+				for (const plain of body.querySelectorAll('code, pre, .name')) plain.remove();
+				const colors = [...document.querySelectorAll('.name')].map((name) =>
+					[name, name.firstElementChild!].map((part) => getComputedStyle(part).color).join(' ')
+				);
+				return { uncolored: /\bBookCore\b/.test(body.textContent!), colors: [...new Set(colors)] };
+			});
+			expect(names).toEqual({ uncolored: false, colors: ['rgb(255, 255, 255) rgb(255, 127, 0)'] });
+
+			expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+			expect(await page.locator('script').count()).toBe(0);
+			expect(outside).toEqual([]);
+			expect(missing).toEqual([]);
+
+			const links = await page
+				.locator('a[href]')
+				.evaluateAll((all) => all.map((link) => link.getAttribute('href')!));
+			for (const link of new Set(links)) {
+				if (link.startsWith('#')) await expect(page.locator(link)).toHaveCount(1);
+				else if (link.startsWith('/')) expect((await request.get(link)).status(), link).toBe(200);
+			}
+		});
+	}
+}
+
+for (const path of pages) {
+	test(`${path} with text at 200%`, async ({ page }) => {
+		await page.setViewportSize(sizes.phone);
+		await page.goto(path);
+		await page.addStyleTag({ content: 'html { font-size: 200% }' });
+		await page.screenshot({ path: `test-results/shots/large${path.replaceAll('/', '_')}.png`, fullPage: true });
+		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+	});
+}

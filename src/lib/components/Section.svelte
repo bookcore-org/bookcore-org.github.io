@@ -1,0 +1,63 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import Soon from './Soon.svelte';
+
+	let {
+		id,
+		heading,
+		text = [],
+		items = [],
+		after = [],
+		soon = false,
+		children
+	}: {
+		id?: string;
+		heading: string;
+		text?: string[];
+		items?: string[];
+		after?: string[];
+		soon?: boolean;
+		children?: Snippet;
+	} = $props();
+</script>
+
+<section {id}>
+	<div class="heading">
+		<h2>{heading}</h2>
+		{#if soon}<Soon />{/if}
+	</div>
+	{#each text as line (line)}<p>{line}</p>{/each}
+	{#if items.length}
+		<ul>
+			{#each items as item (item)}<li>{item}</li>{/each}
+		</ul>
+	{/if}
+	{#each after as line (line)}<p>{line}</p>{/each}
+	{@render children?.()}
+</section>
+
+<style>
+	section {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+	}
+	.heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+	}
+	p,
+	ul {
+		max-width: 38rem;
+	}
+	ul {
+		display: grid;
+		gap: 0.4rem;
+		padding-left: 1.2rem;
+	}
+	li::marker {
+		color: var(--accent);
+	}
+</style>
