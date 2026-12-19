@@ -7,18 +7,18 @@
 
 	let { children }: { children: Snippet } = $props();
 
+	// What BookCore is, then getting it, then help, then who is behind it
 	const main = [
 		{ to: '/features', name: m.nav_features() },
 		{ to: '/apps', name: m.nav_apps() },
+		{ to: '/plugins', name: m.nav_plugins() },
 		{ to: '/demo', name: m.nav_demo() },
 		{ to: '/install', name: m.nav_install() },
 		{ to: '/docs', name: m.nav_docs() },
-		{ to: '/support', name: m.nav_support() }
-	];
-	const more = [
-		{ to: '/plugins', name: m.nav_plugins() },
+		{ to: '/support', name: m.nav_support() },
+		{ to: '/about', name: m.nav_about() },
 		{ to: '/privacy', name: m.nav_privacy() },
-		{ to: '/about', name: m.nav_about() }
+		{ to: SOURCE, name: m.nav_source() }
 	];
 	const here = (to: string) => (page.url.pathname === to ? 'page' : undefined);
 </script>
@@ -45,17 +45,6 @@
 	{@render children()}
 </main>
 
-<footer>
-	<nav class="inner" aria-label={m.nav_more()}>
-		<ul>
-			{#each more as { to, name } (to)}
-				<li><a href={to} aria-current={here(to)}>{name}</a></li>
-			{/each}
-			<li><a href={SOURCE}>{m.nav_source()}</a></li>
-		</ul>
-	</nav>
-</footer>
-
 <style>
 	.skip {
 		position: absolute;
@@ -69,8 +58,7 @@
 	.skip:focus {
 		top: 1rem;
 	}
-	header,
-	footer {
+	header {
 		background: var(--bar);
 	}
 	.bar {
@@ -123,8 +111,7 @@
 	main:focus {
 		outline: none;
 	}
-	footer {
-		margin-top: 5rem;
-		padding-block: 1.25rem;
+	main {
+		padding-bottom: 5rem;
 	}
 </style>
