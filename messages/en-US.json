@@ -207,7 +207,7 @@
 	"plugins_write_5": "Add its own pages and settings to BookCore.",
 	"plugins_write_how": "Plugins are written in Python with the BookCore SDK, which is open source under the MIT License. A guide is coming.",
 	"plugins_trust_h": "Before You Install One",
-	"plugins_trust": "A plugin runs as part of your server. Install only those from people you trust.",
+	"plugins_trust": "A plugin runs as part of your server. Install only those from sources you trust.",
 	"privacy_title": "Privacy",
 	"privacy_description": "BookCore runs on your own server. We don’t have an account for you, and we don’t receive your books, what you read, or anything you write.",
 	"privacy_date_pending": "To add when published: the date of the last change",
