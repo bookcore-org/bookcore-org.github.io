@@ -280,7 +280,7 @@
 	"about_why_1": "I started BookCore because I was tired of drama, and wanted a book server that just worked, and that told me plainly when something was wrong.",
 	"about_why_2": "It had to stay simple: one program, with no separate database, that grows through plugins. And it had to take my books where they already were, because I wasn’t going to reorganize my entire collection to suit it.",
 	"about_paid_h": "How It’s Paid For",
-	"about_paid": "The iPhone and iPad app will pay for BookCore. Nothing in the free server or web app will ever move behind a payment.",
+	"about_paid": "The iPhone and iPad app will pay for BookCore. Nothing in the free server or web app will ever move behind a paywall.",
 	"about_ai_h": "How AI Was Used",
 	"about_ai": "AI was used during BookCore’s development to set up comprehensive tests and diagnose difficult bugs.",
 	"about_licenses_h": "Licenses",
