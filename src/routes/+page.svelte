@@ -20,8 +20,9 @@
 	];
 	const pictures = [
 		{ name: 'reader', title: m.shot_reader(), alt: m.alt_reader() },
-		{ name: 'library', title: m.shot_library(), alt: m.alt_library() },
 		{ name: 'comic', title: m.shot_comic(), alt: m.alt_comic() },
+		{ name: 'panels', title: m.shot_panels(), alt: m.alt_panels() },
+		{ name: 'library', title: m.shot_library(), alt: m.alt_library() },
 		{ name: 'magazine', title: m.shot_magazine(), alt: m.alt_magazine() },
 		{ name: 'games', title: m.shot_games(), alt: m.alt_games() },
 		{ name: 'book', title: m.shot_book(), alt: m.alt_book() },
@@ -72,10 +73,10 @@
 	<section>
 		<h2>{m.home_look_h()}</h2>
 		<ul class="pictures">
-			{#each pictures as { name, title, alt } (name)}
+			{#each pictures as { name, title, alt }, at (name)}
 				<li>
 					<figure>
-						<Picture {name} {alt} sizes="(width >= 52rem) 34rem, 94vw" />
+						<Picture {name} {alt} sizes={at ? '(width >= 52rem) 34rem, 94vw' : '(width >= 72rem) 68rem, 94vw'} />
 						<figcaption>{title}</figcaption>
 					</figure>
 				</li>
@@ -183,6 +184,9 @@
 		.pictures {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 2.25rem 2rem;
+		}
+		.pictures li:first-child {
+			grid-column: 1 / -1;
 		}
 	}
 	figure {
