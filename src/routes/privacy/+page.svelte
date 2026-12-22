@@ -44,6 +44,7 @@
 			m.privacy_server_books(),
 			m.privacy_server_authors(),
 			m.privacy_server_games(),
+			m.privacy_server_pictures(),
 			m.privacy_server_models()
 		]}
 	/>

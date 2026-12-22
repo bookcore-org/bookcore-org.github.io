@@ -10,7 +10,8 @@
 		{ name: m.plugins_with_cbr_h(), text: m.plugins_with_cbr() },
 		{ name: m.plugins_with_panels_h(), text: m.plugins_with_panels() },
 		{ name: m.plugins_with_games_h(), text: m.plugins_with_games() },
-		{ name: m.plugins_with_details_h(), text: m.plugins_with_details() }
+		{ name: m.plugins_with_details_h(), text: m.plugins_with_details() },
+		{ name: m.plugins_with_describe_h(), text: m.plugins_with_describe() }
 	];
 	const planned = [
 		{ name: m.plugins_plan_import_h(), text: m.plugins_plan_import() },

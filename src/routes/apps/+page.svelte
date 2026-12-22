@@ -10,7 +10,7 @@
 	<Section
 		heading={m.apps_ios_h()}
 		text={[m.apps_ios()]}
-		items={[m.apps_ios_1(), m.apps_ios_2(), m.apps_ios_3(), m.apps_ios_4(), m.apps_ios_5(), m.apps_ios_6()]}
+		items={[m.apps_ios_1(), m.apps_ios_2(), m.apps_ios_3(), m.apps_ios_4(), m.apps_ios_5(), m.apps_ios_6(), m.apps_ios_7()]}
 		after={[m.apps_ios_note()]}
 		soon
 	>

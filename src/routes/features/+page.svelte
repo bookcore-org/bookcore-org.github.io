@@ -20,12 +20,12 @@
 	<Section
 		id="books"
 		heading={m.f_books_h()}
-		items={[m.f_books_1(), m.f_books_2(), m.f_books_3(), m.f_books_4(), m.f_books_5(), m.f_books_6()]}
+		items={[m.f_books_1(), m.f_books_2(), m.f_books_3(), m.f_books_4(), m.f_books_5(), m.f_books_6(), m.f_books_7()]}
 	/>
 	<Section
 		id="comics"
 		heading={m.f_comics_h()}
-		items={[m.f_comics_1(), m.f_comics_2(), m.f_comics_3(), m.f_comics_4()]}
+		items={[m.f_comics_1(), m.f_comics_2(), m.f_comics_3(), m.f_comics_4(), m.f_comics_5(), m.f_comics_6()]}
 	/>
 	<Section
 		id="magazines"
@@ -40,12 +40,12 @@
 	<Section
 		id="reading"
 		heading={m.f_reading_h()}
-		items={[m.f_reading_1(), m.f_reading_2(), m.f_reading_3(), m.f_reading_4()]}
+		items={[m.f_reading_1(), m.f_reading_2(), m.f_reading_3(), m.f_reading_4(), m.f_reading_5()]}
 	/>
 	<Section
 		id="library"
 		heading={m.f_library_h()}
-		items={[m.f_library_1(), m.f_library_2(), m.f_library_3(), m.f_library_4(), m.f_library_5(), m.f_library_6()]}
+		items={[m.f_library_1(), m.f_library_2(), m.f_library_3(), m.f_library_4(), m.f_library_5(), m.f_library_6(), m.f_library_7(), m.f_library_8(), m.f_library_9()]}
 	/>
 	<Section
 		id="moving"
@@ -55,11 +55,11 @@
 	<Section
 		id="administrators"
 		heading={m.f_admin_h()}
-		items={[m.f_admin_1(), m.f_admin_2(), m.f_admin_3(), m.f_admin_4(), m.f_admin_5()]}
+		items={[m.f_admin_1(), m.f_admin_2(), m.f_admin_3(), m.f_admin_4(), m.f_admin_5(), m.f_admin_6(), m.f_admin_7(), m.f_admin_8(), m.f_admin_9()]}
 	/>
 	<Section
 		id="everyone"
 		heading={m.f_everyone_h()}
-		items={[m.f_everyone_1(), m.f_everyone_2()]}
+		items={[m.f_everyone_1(), m.f_everyone_2(), m.f_everyone_3(), m.f_everyone_4()]}
 	/>
 </Page>
