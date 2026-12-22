@@ -21,7 +21,7 @@
 	/>
 	<Section
 		heading={m.about_ai_h()}
-		text={[m.about_ai()]}
+		text={[m.about_ai_1(), m.about_ai_2(), m.about_ai_3(), m.about_ai_4(), m.about_ai_5()]}
 	/>
 	<Section
 		heading={m.about_licenses_h()}
