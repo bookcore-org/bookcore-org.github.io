@@ -135,7 +135,7 @@
 	"f_admin_6": "Make your own types of document, with their own fields, categories and wording. Ratings can be in stars, half stars included.",
 	"f_admin_7": "Choose the model server BookCore uses, such as Ollama, or one that works like OpenAI’s API.",
 	"f_admin_8": "Quick Scan looks for changes fast, without reading files BookCore already knows.",
-	"f_admin_9": "Remove a series in one step.",
+	"f_admin_9": "Remove a series from BookCore in one step. Its files stay where they are.",
 	"f_everyone_h": "Made for Everyone",
 	"f_everyone_1": "A High Contrast setting makes text, buttons and borders stand out. Until you choose, BookCore follows your device’s contrast setting, and the app follows Increase Contrast.",
 	"f_everyone_2": "The web app is in English, French, Italian and Spanish.",
