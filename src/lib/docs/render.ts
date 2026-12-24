@@ -2,11 +2,18 @@ import MarkdownIt from 'markdown-it';
 import { m } from '#lib/paraglide/messages.js';
 import shots from './shots.json';
 
-/** A guide made into HTML: its title, its opening sentence, its sections and its body */
+/** A heading of a guide, by its id and words, with the headings under it */
+export interface Heading {
+	id: string;
+	name: string;
+	under: Heading[];
+}
+
+/** A guide made into HTML: its title, its opening sentence, its ## headings (each with its ### headings) and its body */
 export interface Guide {
 	title: string;
 	description: string;
-	sections: { id: string; name: string }[];
+	sections: Heading[];
 	html: string;
 }
 
@@ -45,7 +52,7 @@ function figure(name: string, alt: string, caption: string): string {
 	const srcset = WIDTHS.map((width) => `${at(name, width)} ${width}w`).join(', ');
 	const height = Math.round((size.height * 1280) / size.width);
 	return `<figure class="shot">
-<button type="button" class="open" commandfor="${id}" command="show-modal"><img src="${at(name, 1280)}" srcset="${srcset}" sizes="(width >= 72rem) 50rem, (width >= 52rem) calc(100vw - 22rem), 92vw" alt="${escape(alt)}" width="1280" height="${height}" loading="lazy" decoding="async" /><span class="larger">${escape(m.docs_shot_larger())}</span></button>
+<button type="button" class="open" commandfor="${id}" command="show-modal"><img src="${at(name, 1280)}" srcset="${srcset}" sizes="(width >= 72rem) 50rem, (width >= 60rem) calc(100vw - 22rem), 92vw" alt="${escape(alt)}" width="1280" height="${height}" loading="lazy" decoding="async" /><span class="larger">${escape(m.docs_shot_larger())}</span></button>
 <figcaption>${escape(caption)} <a href="${at(name, 2560)}">${escape(m.docs_shot_full())}</a></figcaption>
 <dialog id="${id}" closedby="any" aria-labelledby="${id}-title">
 <div class="bar"><p id="${id}-title">${escape(caption)}</p><button type="button" commandfor="${id}" command="close" autofocus>${escape(m.docs_shot_close())}</button></div>
@@ -59,7 +66,7 @@ const PICTURE = /^!\[([^\]]+)\]\(([a-z0-9-]+) "([^"]+)"\)$/gm;
 
 /**
  * A guide in Markdown made into HTML. Its first line is its title (# Title), the paragraph after it its opening
- * sentence; each ## heading is a section, with an id made from its words.
+ * sentence; each ## heading is a section, and each ### heading a part of the section above it, with an id made from its words.
  */
 export function render(text: string): Guide {
 	const [, title, description, body = ''] = /^# (.+)\n\n(.+?)\n(?:\n([\s\S]*))?$/.exec(text) ?? [];
@@ -81,7 +88,8 @@ export function render(text: string): Guide {
 		for (let count = 2; used.has(id); count++) id = `${idOf(words)}-${count}`;
 		used.add(id);
 		token.attrSet('id', id);
-		if (token.tag === 'h2') sections.push({ id, name: words });
+		if (token.tag === 'h2') sections.push({ id, name: words, under: [] });
+		if (token.tag === 'h3') sections.at(-1)?.under.push({ id, name: words, under: [] });
 		return self.renderToken(tokens, index, options);
 	};
 	const html = md

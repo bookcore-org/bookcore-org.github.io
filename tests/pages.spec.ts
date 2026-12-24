@@ -108,3 +108,53 @@ test('a guide’s picture opens at full size, and closes with Escape back to whe
 	await shown.getByRole('button', { name: 'Close' }).press('Enter');
 	await expect(shown).toBeHidden();
 });
+
+test('the docs’ contents mark the page being read, link to its headings, and fold above the text on a narrow screen', async ({ page, request }) => {
+	for (const [path, current] of [
+		['/docs', 'All Guides'],
+		['/docs/admin', 'Admin Home'],
+		['/docs/admin/types', 'Types']
+	] as const) {
+		const served = await (await request.get(path)).text();
+		expect(served, path).not.toContain('<script');
+
+		await page.setViewportSize(sizes.wide);
+		await page.goto(path);
+		const contents = page.getByRole('navigation', { name: 'Documentation' });
+		await expect(contents).toHaveCount(1);
+		await expect(contents.locator('summary')).toHaveText('Contents');
+		await expect(contents.locator('summary')).toBeHidden();
+		const marked = contents.locator('a[aria-current="page"]');
+		await expect(marked).toHaveCount(1);
+		await expect(marked).toHaveText(current);
+		await expect(marked).toBeVisible();
+		await expect(contents.getByRole('link', { name: 'Doctor', exact: true })).toBeVisible();
+
+		const headings = await page.locator('main .guide :is(h2, h3)').evaluateAll((all) => all.map((one) => one.id));
+		const linked = await contents
+			.locator('a[href^="#"]')
+			.evaluateAll((all) => all.map((link) => link.getAttribute('href')!.slice(1)));
+		expect(linked).toEqual(headings);
+		expect(new Set(headings).size).toBe(headings.length);
+		for (const id of linked) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+
+		await page.setViewportSize(sizes.phone);
+		const summary = contents.locator('summary');
+		await expect(summary).toBeVisible();
+		await expect(contents.locator('details')).not.toHaveAttribute('open');
+		await expect(marked).toBeHidden();
+		const box = await contents.boundingBox();
+		const text = await page.locator('main .sections').boundingBox();
+		expect(box!.y).toBeLessThan(text!.y);
+		await summary.click();
+		await expect(marked).toBeVisible();
+	}
+
+	await page.setViewportSize(sizes.wide);
+	await page.goto('/docs/admin/types');
+	const words = page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Words', exact: true });
+	await expect(words).toHaveAttribute('href', '#words');
+	await words.click();
+	await expect(page).toHaveURL(/#words$/);
+	await expect(page.locator('#words')).toBeInViewport();
+});

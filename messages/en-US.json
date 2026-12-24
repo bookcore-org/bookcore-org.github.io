@@ -199,6 +199,8 @@
 	"docs_group_server": "Server",
 	"docs_group_server_note": "How BookCore itself runs.",
 	"docs_back": "All Guides",
+	"docs_contents_name": "Documentation",
+	"docs_contents": "Contents",
 	"docs_admin_pages": "Admin Guides",
 	"docs_previous": "Previous",
 	"docs_next": "Next",

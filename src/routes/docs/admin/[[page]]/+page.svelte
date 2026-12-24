@@ -2,11 +2,13 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Page from '#lib/components/Page.svelte';
 	import Guide from '#lib/components/Guide.svelte';
+	import DocsContents from '#lib/components/DocsContents.svelte';
 
 	let { data } = $props();
 </script>
 
-<Page title={data.guide.title} description={data.guide.description} sections={data.guide.sections}>
+<Page title={data.guide.title} description={data.guide.description}>
+	{#snippet side()}<DocsContents contents={data.contents} />{/snippet}
 	<p class="up"><a href="/docs">{m.docs_back()}</a></p>
 	<Guide html={data.guide.html} />
 	{#if data.previous || data.next}
@@ -24,6 +26,12 @@
 <style>
 	.up {
 		margin-top: -1.5rem;
+	}
+	/* On a wide screen the contents beside the text link to every guide */
+	@media (width >= 60rem) {
+		.up {
+			display: none;
+		}
 	}
 	.turn {
 		display: flex;

@@ -2,11 +2,13 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Page from '#lib/components/Page.svelte';
 	import Section from '#lib/components/Section.svelte';
+	import DocsContents from '#lib/components/DocsContents.svelte';
 
 	let { data } = $props();
 </script>
 
 <Page title={m.docs_title()} description={m.docs_description()}>
+	{#snippet side()}<DocsContents contents={data.contents} />{/snippet}
 	<Section id="admin" heading={m.docs_admin_h()} text={[m.docs_admin_1(), m.docs_admin_2()]}>
 		<p class="start"><a href={data.home.href}>{data.home.title}</a>: {data.home.description}</p>
 		<ul class="groups">

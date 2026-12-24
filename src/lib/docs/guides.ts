@@ -1,6 +1,6 @@
 import { m } from '#lib/paraglide/messages.js';
 import { baseLocale, getLocale } from '#lib/paraglide/runtime.js';
-import { render, type Guide } from './render.ts';
+import { render, type Guide, type Heading } from './render.ts';
 
 /** The guides to BookCore's Admin pages, by language and name */
 const texts = import.meta.glob('./*/admin/*.md', { query: '?raw', import: 'default', eager: true }) as Record<
@@ -35,4 +35,33 @@ export function guide(page: string): Guide {
 	const text = texts[`./${getLocale()}/admin/${page}.md`] ?? texts[`./${baseLocale}/admin/${page}.md`];
 	if (text === undefined) throw new Error(`No guide named ${page}`);
 	return render(text);
+}
+
+/** A guide in the docs' contents: its address, its title, and, for the guide being read, its headings */
+export interface Entry {
+	href: string;
+	title: string;
+	current: boolean;
+	headings: Heading[];
+}
+
+/** The docs' contents: the overview, Admin home's guide, and the other guides in the Admin menu's groups */
+export interface Contents {
+	overview: Entry;
+	home: Entry;
+	groups: { name: string; entries: Entry[] }[];
+}
+
+/** The docs' contents, with the page being read marked: the overview (null) or a guide by its name */
+export function contentsOf(current: string | null): Contents {
+	const entry = (page: string): Entry => {
+		const { title, sections } = guide(page);
+		const here = page === current;
+		return { href: addressOf(page), title, current: here, headings: here ? sections : [] };
+	};
+	return {
+		overview: { href: '/docs', title: m.docs_back(), current: current === null, headings: [] },
+		home: entry('home'),
+		groups: ADMIN_GROUPS.map(({ name, pages }) => ({ name, entries: pages.map(entry) }))
+	};
 }
