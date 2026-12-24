@@ -49,6 +49,7 @@ const pages = [
 		'undo-change',
 		'collections',
 		'hide-title',
+		'keep-private',
 		'reading-settings',
 		'phone',
 		'opds',

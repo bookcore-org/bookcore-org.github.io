@@ -69,6 +69,19 @@
 		margin: 0;
 	}
 
+	/* A part BookCore doesn't have yet, with DRAFT across it */
+	.guide :global(.draft) {
+		margin-top: 1.5rem;
+		padding: 0.2rem 1.25rem 1.25rem;
+		border: 2px dashed var(--accent);
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='180' y='130' text-anchor='middle' transform='rotate(-24 180 110)' font-family='sans-serif' font-size='78' font-weight='700' letter-spacing='8' fill='%23ffffff' fill-opacity='0.07'%3EDRAFT%3C/text%3E%3C/svg%3E") repeat;
+	}
+	.guide :global(.draft-note) {
+		margin: 0.8rem 0 0;
+		color: var(--accent);
+		font-weight: 600;
+	}
+
 	/* A picture still to be taken, in the draft */
 	.guide :global(.pending) {
 		padding: 0.6rem 1rem;

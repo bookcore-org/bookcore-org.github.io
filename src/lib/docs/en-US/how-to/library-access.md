@@ -2,6 +2,8 @@
 
 Let everyone see a library, or only the people and groups you choose.
 
+::: draft
+
 You need to be an administrator. Every library starts out seen by everyone. Administrators always see every library.
 
 ## Steps
@@ -33,6 +35,8 @@ Their reading places, highlights and notes in that library’s titles are kept, 
 With many people, give access to a group rather than to each person. Someone added to the group sees the library at once; someone taken out of it loses it at once. See [Make a Group](/docs/how-to/groups).
 
 **Admin › Doctor** points out a library that nobody but administrators can see.
+
+:::
 
 ## See Also
 

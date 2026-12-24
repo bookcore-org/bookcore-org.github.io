@@ -2,6 +2,8 @@
 
 Put people together, such as a household or a book club, to share with them, let them see a library, or give them a role.
 
+::: draft
+
 There are two kinds of group:
 
 - **Server groups**, made by administrators under **Admin › Users**. Everyone can share with them, and administrators can let them see libraries and give them roles.
@@ -29,6 +31,8 @@ You can then choose it when you [share a collection](/docs/how-to/collections#sh
 ## Change or Remove a Group
 
 Open the group to rename it, or to add or take out members. Someone added sees at once what was shared with the group; someone taken out loses it at once, and is told nothing beyond what they no longer see. Removing a group takes away what was shared with it, from all its members.
+
+:::
 
 ## See Also
 

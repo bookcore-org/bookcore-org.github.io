@@ -42,7 +42,11 @@ Yes. Kobo Sync sends the titles you choose to a Kobo e-reader, and keeps your pl
 
 ### Can Several People Use One BookCore?
 
+::: draft
+
 Yes. Each person has their own account, with their own reading places, highlights, notes, collections and settings. You choose who sees each library, so a Kids library can be for the children alone, and people can share collections with each other, with groups, or with everyone. See [Add a User](/docs/how-to/add-user) and [Choose Who Sees a Library](/docs/how-to/library-access).
+
+:::
 
 ### Can I Read Away from Home?
 
@@ -74,4 +78,10 @@ Nothing about you, unless you ask. BookCore runs on your own computer, and we do
 
 ### Who Can See What I Read?
 
-Your reading places, highlights, notes and collections are yours, unless you share a collection. Whoever runs the server can see what is kept on it. See [Privacy](/privacy).
+::: draft
+
+Your reading places, highlights, notes and collections are yours, unless you share a collection. You can also keep any title, series or library private, so that nothing of yours about it is shared. See [Keep Titles Private](/docs/how-to/keep-private).
+
+:::
+
+Whoever runs the server can see what is kept on it. See [Privacy](/privacy).

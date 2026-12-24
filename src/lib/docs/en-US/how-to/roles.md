@@ -2,6 +2,8 @@
 
 Choose what each person may do: read only, run the whole server, or something in between.
 
+::: draft
+
 You need to be an administrator. A role is a set of permissions, given to a person or to a group. Someone with several roles, their own and their groups’, has every permission of each.
 
 ## The Built-In Roles
@@ -34,6 +36,8 @@ Someone with a role sees only the Admin pages its permissions open. The server c
 Give it to a person when you [add them](/docs/how-to/add-user), or later with **Edit** on their row under **Admin › Users**. To give it to many people, give it to a [group](/docs/how-to/groups): everyone in the group has it, and someone taken out of the group loses it.
 
 Changing someone’s roles asks for your own password, to confirm, and is listed under [Changes](/docs/admin/changes).
+
+:::
 
 ## See Also
 

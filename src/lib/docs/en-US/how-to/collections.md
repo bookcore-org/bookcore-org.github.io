@@ -2,7 +2,11 @@
 
 Gather titles from any library into a list of your own, and share it if you like.
 
+::: draft
+
 Anyone can make collections. A new one is seen only by you, until you share it with chosen people and groups, or with everyone. Only you change it, rename it or remove it.
+
+:::
 
 ## Make One
 
@@ -25,6 +29,8 @@ Anyone can make collections. A new one is seen only by you, until you share it w
 
 The collection is then shown on the title’s page; its × takes the title out again.
 
+::: draft
+
 ## Share It
 
 1. On the collection’s page, choose **Share**.
@@ -35,6 +41,10 @@ The collection is then shown on the title’s page; its × takes the title out a
 3. The line below says who sees it, such as “Seen by: Household (3 people), Sam.”
 
 The change applies at once. People see only the titles in it from libraries they can see.
+
+:::
+
+::: draft
 
 ## Collections Shared With You
 
@@ -47,6 +57,13 @@ The **Collections** page lists:
 
 Something shared with you by name or through a group comes as an offer, with a notification: choose **Add It** or **No Thanks**. No Thanks is silent: the sharer isn’t told, and still sees you in their list. A collection shared with everyone just appears, with no offer.
 
+:::
+
+::: draft
+
 ## Change or Remove a Collection
 
 On the collection’s page, the pencil changes its name and description, and **Share** who sees it. **Remove collection** removes the collection only: its titles stay in the library.
+
+:::
+

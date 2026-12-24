@@ -61,6 +61,13 @@ function figure(name: string, alt: string, caption: string): string {
 </figure>`;
 }
 
+/** The start and end of a part BookCore doesn't have yet, each on a line of its own: ::: draft, then ::: */
+const DRAFT_START = /^::: draft$/gm;
+const DRAFT_END = /^:::$/gm;
+
+/** A part BookCore doesn't have yet: marked DRAFT across it, with a note saying so */
+const draftStart = () => `<div class="draft"><p class="draft-note">${escape(m.docs_draft_note())}</p>`;
+
 /** A picture on a line of its own: ![What it shows](name "Caption") */
 const PICTURE = /^!\[([^\]]+)\]\(([a-z0-9-]+) "([^"]+)"\)$/gm;
 
@@ -78,6 +85,10 @@ export function render(text: string): Guide {
 		return `PICTURE${pictures.length - 1}`;
 	});
 
+	if ((marked.match(DRAFT_START)?.length ?? 0) !== (marked.match(DRAFT_END)?.length ?? 0))
+		throw new Error(`Each ::: draft in “${title}” is closed with :::`);
+	const drafted = marked.replace(DRAFT_START, '\nDRAFTSTART\n').replace(DRAFT_END, '\nDRAFTEND\n');
+
 	const sections: Guide['sections'] = [];
 	const used = new Set<string>();
 	const md = new MarkdownIt({ html: false, typographer: true });
@@ -93,7 +104,9 @@ export function render(text: string): Guide {
 		return self.renderToken(tokens, index, options);
 	};
 	const html = md
-		.render(marked)
-		.replace(/<p>PICTURE(\d+)<\/p>/g, (_: string, index: string) => pictures[Number(index)]);
+		.render(drafted)
+		.replace(/<p>PICTURE(\d+)<\/p>/g, (_: string, index: string) => pictures[Number(index)])
+		.replaceAll('<p>DRAFTSTART</p>', draftStart())
+		.replaceAll('<p>DRAFTEND</p>', '</div>');
 	return { title, description, sections, html };
 }

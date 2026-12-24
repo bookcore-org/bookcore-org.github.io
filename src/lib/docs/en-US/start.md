@@ -4,6 +4,8 @@ Install BookCore with Docker, make the first account, add a library, and set up 
 
 BookCore isn’t ready to download yet. From its first release, it comes as a ready-made image, `ghcr.io/bookcore-org/bookcore`; until then, you can build it from its code. You need a computer that stays on, such as a home server, a mini PC or a NAS, with [Docker](https://docs.docker.com/get-docker/) and Compose (Docker Desktop has both).
 
+::: draft
+
 ## Get BookCore
 
 Make a folder for BookCore, such as `bookcore` in your home folder, and in it a file named `compose.yaml`:
@@ -26,6 +28,8 @@ services:
 
 `latest` is the newest release. To stay on one release, put its version, such as `v1.0.0`, in place of `latest`.
 
+:::
+
 ## Say Where Your Titles Are
 
 In the same folder, make a file named `.env` that says where your titles are. On Linux, also give the user and group that can read them; `id -u` and `id -g` tell you yours:
@@ -39,15 +43,23 @@ PGID=1000
 What is mounted into BookCore:
 
 - Your folder of titles, at `/books`, **read-only**: BookCore can’t change your files.
+::: draft
+
 - `data`, beside `compose.yaml`, BookCore’s own data: the database, the covers and the key for signing in. This is the folder to back up. Keep it on a disk of the computer itself, not on a network share, where the database can break.
 
+:::
+
 ## Start It
+
+::: draft
 
 ```bash
 docker compose up -d
 ```
 
 Docker downloads the image the first time. If the page doesn’t open afterward, `docker compose logs` says what went wrong.
+
+:::
 
 ### Building It from Its Code Instead
 
