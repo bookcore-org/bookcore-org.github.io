@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { m } from '#lib/paraglide/messages.js';
 	import Soon from './Soon.svelte';
 
 	let {
@@ -14,7 +15,7 @@
 		id?: string;
 		heading: string;
 		text?: string[];
-		items?: string[];
+		items?: (string | { text: string; draft: true })[];
 		after?: string[];
 		soon?: boolean;
 		children?: Snippet;
@@ -29,7 +30,10 @@
 	{#each text as line (line)}<p>{line}</p>{/each}
 	{#if items.length}
 		<ul>
-			{#each items as item (item)}<li>{item}</li>{/each}
+			{#each items as item (item)}
+				{#if typeof item === 'string'}<li>{item}</li>
+				{:else}<li class="draft line"><span class="draft-note">{m.draft_tag()}</span> {item.text}</li>{/if}
+			{/each}
 		</ul>
 	{/if}
 	{#each after as line (line)}<p>{line}</p>{/each}

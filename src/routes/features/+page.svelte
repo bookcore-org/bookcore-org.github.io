@@ -45,7 +45,7 @@
 	<Section
 		id="library"
 		heading={m.f_library_h()}
-		items={[m.f_library_1(), m.f_library_2(), m.f_library_3(), m.f_library_4(), m.f_library_5(), m.f_library_6(), m.f_library_7(), m.f_library_8(), m.f_library_9()]}
+		items={[m.f_library_1(), m.f_library_2(), m.f_library_3(), { text: m.f_library_share(), draft: true }, m.f_library_4(), { text: m.f_library_access(), draft: true }, { text: m.f_library_private(), draft: true }, m.f_library_5(), m.f_library_6(), m.f_library_7(), m.f_library_8(), m.f_library_9()]}
 	/>
 	<Section
 		id="moving"

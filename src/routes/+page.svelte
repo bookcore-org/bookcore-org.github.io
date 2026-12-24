@@ -12,7 +12,7 @@
 		{ heading: m.home_games_h(), text: m.home_games() },
 		{ heading: m.home_turn_h(), text: m.home_turn() },
 		{ heading: m.home_place_h(), text: m.home_place() },
-		{ heading: m.home_people_h(), text: m.home_people() },
+		{ heading: m.home_people_h(), text: m.home_people(), draft: m.home_people_draft() },
 		{ heading: m.home_details_h(), text: m.home_details() },
 		{ heading: m.home_private_h(), text: m.home_private() },
 		{ heading: m.home_plugins_h(), text: m.home_plugins() },
@@ -60,10 +60,11 @@
 	<section>
 		<h2>{m.home_does_h()}</h2>
 		<ul class="does">
-			{#each does as { heading, text } (heading)}
+			{#each does as { heading, text, draft } (heading)}
 				<li>
 					<h3>{heading}</h3>
 					<p>{text}</p>
+					{#if draft}<p class="draft line"><span class="draft-note">{m.draft_tag()}</span> {draft}</p>{/if}
 				</li>
 			{/each}
 		</ul>
