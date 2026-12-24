@@ -12,7 +12,24 @@ const pages = [
 	'/privacy',
 	'/support',
 	'/about',
-	'/help/reaching-bookcore-from-outside'
+	'/help/reaching-bookcore-from-outside',
+	'/docs/admin',
+	'/docs/admin/libraries',
+	'/docs/admin/types',
+	'/docs/admin/arrange',
+	'/docs/admin/duplicates',
+	'/docs/admin/details-reviews',
+	'/docs/admin/panel-reports',
+	'/docs/admin/changes',
+	'/docs/admin/users',
+	'/docs/admin/reading-defaults',
+	'/docs/admin/import',
+	'/docs/admin/details-sources',
+	'/docs/admin/plugins',
+	'/docs/admin/models',
+	'/docs/admin/settings',
+	'/docs/admin/status',
+	'/docs/admin/doctor'
 ];
 const sizes = { wide: { width: 1280, height: 900 }, phone: { width: 375, height: 812 }, narrow: { width: 320, height: 640 } };
 
@@ -73,3 +90,21 @@ for (const path of pages) {
 		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 	});
 }
+
+test('a guide’s picture opens at full size, and closes with Escape back to where it was', async ({ page }) => {
+	await page.setViewportSize(sizes.wide);
+	await page.goto('/docs/admin/libraries');
+	const open = page.locator('figure.shot button.open').first();
+	const shown = page.locator('figure.shot dialog').first();
+	await open.click();
+	await expect(shown).toBeVisible();
+	await expect(shown.locator('img')).toHaveJSProperty('complete', true);
+	await expect(shown.getByRole('button', { name: 'Close' })).toBeFocused();
+	await page.keyboard.press('Escape');
+	await expect(shown).toBeHidden();
+	await expect(open).toBeFocused();
+	await open.press('Enter');
+	await expect(shown).toBeVisible();
+	await shown.getByRole('button', { name: 'Close' }).press('Enter');
+	await expect(shown).toBeHidden();
+});
