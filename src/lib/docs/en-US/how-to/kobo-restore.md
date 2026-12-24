@@ -1,6 +1,6 @@
 # Restore a Kobo’s Settings by Hand
 
-Put a Kobo’s settings back yourself, from a backup you downloaded.
+Put a Kobo’s settings back yourself, from a backup of them.
 
 ::: draft
 
@@ -8,7 +8,7 @@ BookCore’s Set Up Kobo page can back up your Kobo’s settings and restore the
 
 :::
 
-::: draft
+The scripts in BookCore’s repository, under [Or Use the Script](#or-use-the-script), make the same backups.
 
 ## What a Backup Holds
 
@@ -19,19 +19,11 @@ A backup is a zip of the Kobo’s settings folder, `.kobo/Kobo`, and nothing els
 - `folder` and `made`: the folder backed up, and when (UTC).
 - One `file` line per file: its SHA-256, its size in bytes, and its path inside the folder.
 
-:::
-
-::: draft
-
 ## Before You Start
 
 1. Connect the Kobo to your computer with a USB cable, and tap Connect on the Kobo.
 2. Find your Kobo’s serial. On the Kobo it is in Settings › Device Information. On its drive, it is the first part of the file `.kobo/version`, before the first comma. It must be the same as the `serial` line in `BOOKCORE-BACKUP.txt`. If it isn’t, stop: the backup is of another Kobo.
 3. Copy the folder `.kobo/Kobo` from the Kobo to your computer. That is your way back if anything goes wrong. On a Mac, press Command-Shift-. in Finder to show the hidden `.kobo` folder. On Windows, turn on View › Show › Hidden Items in File Explorer.
-
-:::
-
-::: draft
 
 ## Check the Backup
 
@@ -42,19 +34,11 @@ Unzip the backup into a new folder. For each `file` line in `BOOKCORE-BACKUP.txt
 
 Don’t restore the backup if any file is missing, doesn’t match, or isn’t listed, or if a path starts with `/` or contains `..`.
 
-:::
-
-::: draft
-
 ## Restore
 
 1. Copy each listed file into `.kobo/Kobo` on the Kobo, keeping its folders, and replace the file that’s there. Don’t copy `BOOKCORE-BACKUP.txt`.
 2. Leave any other files in `.kobo/Kobo` as they are.
 3. Eject the Kobo (Finder: Eject; Windows: Safely Remove Hardware), then unplug it. The Kobo restarts with the restored settings.
-
-:::
-
-::: draft
 
 ## Or Use the Script
 
@@ -65,4 +49,3 @@ The scripts in BookCore’s repository, `scripts/device-setup`, do the same chec
 
 The same scripts can also `setup`, `undo` and `backup`.
 
-:::
