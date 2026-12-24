@@ -12,16 +12,16 @@
 </script>
 
 {#snippet link(entry: Entry)}
-	<a href={entry.href} aria-current={entry.current ? 'page' : undefined}>{entry.title}</a>
+	<a href={entry.href} aria-current={entry.current ? 'page' : undefined}><span>{entry.title}</span></a>
 	{#if entry.headings.length}
 		<ul class="headings">
 			{#each entry.headings as heading (heading.id)}
 				<li>
-					<a href="#{heading.id}">{heading.name}</a>
+					<a href="#{heading.id}"><span>{heading.name}</span></a>
 					{#if heading.under.length}
 						<ul>
 							{#each heading.under as part (part.id)}
-								<li><a href="#{part.id}">{part.name}</a></li>
+								<li><a href="#{part.id}"><span>{part.name}</span></a></li>
 							{/each}
 						</ul>
 					{/if}

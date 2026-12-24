@@ -118,6 +118,19 @@ for (const path of pages) {
 	});
 }
 
+test('BookCore’s name keeps the spaces around it, also in flex and grid boxes', async ({ page }) => {
+	for (const path of pages) {
+		await page.goto(path);
+		const joined = await page.evaluate(() =>
+			[...document.querySelectorAll('.name')]
+				.filter((name) => /flex|grid/.test(getComputedStyle(name.parentElement!).display))
+				.filter((name) => /\s$/.test(name.previousSibling?.textContent ?? '') || /^\s/.test(name.nextSibling?.textContent ?? ''))
+				.map((name) => name.parentElement!.textContent!.trim())
+		);
+		expect(joined, path).toEqual([]);
+	}
+});
+
 test('a guide’s picture opens at full size, and closes with Escape back to where it was', async ({ page }) => {
 	await page.setViewportSize(sizes.wide);
 	await page.goto('/docs/admin/libraries');

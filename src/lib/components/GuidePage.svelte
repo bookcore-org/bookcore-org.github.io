@@ -16,10 +16,10 @@
 	{#if data.previous || data.next}
 		<nav aria-label={turn} class="turn">
 			{#if data.previous}
-				<a href={data.previous.href} rel="prev"><span>{m.docs_previous()}</span> {data.previous.title}</a>
+				<a href={data.previous.href} rel="prev"><span>{m.docs_previous()}</span> <span>{data.previous.title}</span></a>
 			{/if}
 			{#if data.next}
-				<a href={data.next.href} rel="next" class="next"><span>{m.docs_next()}</span> {data.next.title}</a>
+				<a href={data.next.href} rel="next" class="next"><span>{m.docs_next()}</span> <span>{data.next.title}</span></a>
 			{/if}
 		</nav>
 	{/if}

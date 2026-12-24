@@ -23,7 +23,7 @@ An administrator gives BookCore its addresses with `BOOKCORE_ADDRESSES`, such as
 
 ## At Home Without a Code
 
-On your home network, the app can find BookCore by itself, as long as BookCore can announce itself there. In Docker on a Mac or Windows it can’t: use the code. **Admin › Doctor** says whether phones can find BookCore, and if not, why.
+On your home network, the app can find BookCore by itself, as long as BookCore can announce itself there. In Docker on a Mac or Windows it can’t, because Docker runs BookCore in a small virtual machine whose network is apart from your home network, so the announcement never reaches your phone. Use the code instead. **Admin › Doctor** says whether phones can find BookCore, and if not, why.
 
 ## Away from Home
 
