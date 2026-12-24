@@ -66,7 +66,7 @@
 				<li>
 					<h3>{heading}</h3>
 					<p>{text}</p>
-					{#if draft}<p class="draft line">{draft}<PlannedMark /></p>{/if}
+					{#if draft}<p class="draft line"><span class="draft-tag">{m.draft_tag()}</span> {draft}<PlannedMark /></p>{/if}
 				</li>
 			{/each}
 		</ul>

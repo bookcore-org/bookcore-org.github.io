@@ -21,7 +21,7 @@
 		padding-top: 2rem;
 		border-top: 1px solid var(--line);
 	}
-	.guide :global(:is(h2:first-child, .planned-ref + h2)) {
+	.guide :global(:is(h2:first-child, .draft-tag + h2)) {
 		margin-top: 0;
 		padding-top: 0;
 		border-top: 0;

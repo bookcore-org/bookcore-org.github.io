@@ -223,6 +223,7 @@
 	"docs_admin_pages": "Admin Guides",
 	"docs_previous": "Previous",
 	"docs_next": "Next",
+	"draft_tag": "Draft:",
 	"planned_note": "Parts marked DRAFT are planned for the initial release: BookCore will have them when it’s released.",
 	"planned_ref": "Planned for the initial release: see the note at the end of the page",
 	"docs_shot_larger": "Show Larger",

@@ -10,6 +10,7 @@
 :root {
 	color-scheme: dark;
 	--accent: #e67e22;
+	--draft: #f5d33d;
 	--accent-hover: #f39c12;
 	--page: #2b2b2b;
 	--bar: #232323;
@@ -86,6 +87,11 @@ a:hover {
 	padding-inline: var(--edge);
 }
 
+/* The element the site is drawn in, which takes no room of its own */
+.app {
+	display: contents;
+}
+
 /* What BookCore doesn't have yet, with DRAFT across it */
 .draft {
 	position: relative;
@@ -103,8 +109,13 @@ a:hover {
 	font-weight: 700;
 	text-decoration: none;
 }
-.draft > .planned-ref + * {
-	margin-top: 0;
+/* Draft:, at the start of each part BookCore doesn't have yet */
+.draft-tag {
+	color: var(--draft);
+	font-weight: 700;
+}
+.draft > .planned-ref + .draft-tag {
+	margin: 0 0 0.6rem;
 }
 
 /* One line of a list or a card that BookCore doesn't have yet */

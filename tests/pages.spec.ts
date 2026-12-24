@@ -122,6 +122,10 @@ for (const path of pages) {
 	});
 }
 
+test('no page has inline styles: every style is in the site’s stylesheets', async ({ request }) => {
+	for (const path of pages) expect(await (await request.get(path)).text(), path).not.toMatch(/<style[\s>]|\sstyle=/);
+});
+
 test('BookCore’s name keeps the spaces around it, also in flex and grid boxes', async ({ page }) => {
 	for (const path of pages) {
 		await page.goto(path);
