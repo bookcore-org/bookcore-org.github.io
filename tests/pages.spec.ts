@@ -54,6 +54,7 @@ const pages = [
 		'phone',
 		'opds',
 		'kobo',
+		'kobo-restore',
 		'away-from-home',
 		'tailscale-sign-in',
 		'backups',

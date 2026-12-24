@@ -53,3 +53,11 @@ When you finish a title, the Kobo asks for a rating and a review. BookCore keeps
 ## Stop a Kobo
 
 Under **Links** on the Account page, **Revoke** stops that Kobo from syncing.
+
+::: draft
+
+## Put a Kobo’s Settings Back
+
+To put back a Kobo’s settings from a backup yourself, see [Restore a Kobo’s Settings by Hand](/docs/how-to/kobo-restore).
+
+:::
