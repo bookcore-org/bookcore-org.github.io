@@ -493,5 +493,53 @@
 				"number": 4
 			}
 		]
+	},
+	{
+		"name": "backups",
+		"path": "/admin/backups",
+		"height": 1150,
+		"marks": [
+			{
+				"selector": "section[aria-labelledby=take-heading] form",
+				"number": 1
+			},
+			{
+				"selector": "[data-backups-room]",
+				"number": 2,
+				"pad": 12
+			},
+			{
+				"selector": "[data-backups-kept] a",
+				"number": 3,
+				"pad": 4
+			},
+			{
+				"selector": "li[data-backup] >> nth=0",
+				"number": 4
+			},
+			{
+				"selector": "li[data-backup] >> nth=1 >> [data-restore] >> xpath=..",
+				"number": 5
+			}
+		]
+	},
+	{
+		"name": "backups-restore",
+		"path": "/admin/backups",
+		"height": 1000,
+		"keepScroll": true,
+		"viewport": 1000,
+		"steps": [
+			{
+				"click": "li[data-backup] >> nth=1 >> [data-restore]",
+				"pause": 1200
+			}
+		],
+		"marks": [
+			{
+				"selector": "[role=dialog]:visible, dialog[open]",
+				"number": 1
+			}
+		]
 	}
 ]

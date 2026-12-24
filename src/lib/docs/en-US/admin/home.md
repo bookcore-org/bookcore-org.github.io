@@ -34,7 +34,7 @@ Every Admin page, in the same groups as the Admin menu **(3)**:
 - **People**: who can sign in, and what they start with. [Users](/docs/admin/users) and [Reading Defaults](/docs/admin/reading-defaults).
 - **Connections**: bringing titles in, and letting apps reach them. [Import from Other Programs](/docs/admin/import) and [Details Sources](/docs/admin/details-sources).
 - **Extensions**: plugins and the models some of them use. [Plugins](/docs/admin/plugins), a page for each plugin with settings (such as Google Books, Hardcover, Comic Vine, OPDS Feed and Comic Panels), and [Models](/docs/admin/models).
-- **Server**: how BookCore itself runs. [Settings](/docs/admin/settings), [Status](/docs/admin/status), [Doctor](/docs/admin/doctor) and Backups.
+- **Server**: how BookCore itself runs. [Settings](/docs/admin/settings), [Status](/docs/admin/status), [Doctor](/docs/admin/doctor) and [Backups](/docs/admin/backups).
 
 ## Server at a Glance
 

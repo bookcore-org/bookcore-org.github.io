@@ -29,7 +29,8 @@ const pages = [
 	'/docs/admin/models',
 	'/docs/admin/settings',
 	'/docs/admin/status',
-	'/docs/admin/doctor'
+	'/docs/admin/doctor',
+	'/docs/admin/backups'
 ];
 const sizes = { wide: { width: 1280, height: 900 }, phone: { width: 375, height: 812 }, narrow: { width: 320, height: 640 } };
 

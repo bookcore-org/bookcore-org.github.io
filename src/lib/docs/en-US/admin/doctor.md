@@ -4,7 +4,7 @@ BookCore checks its own setup: how it’s reached and signed in to, its disks, l
 
 Doctor checks everything once a day, at the hour set under [Server Settings](/docs/admin/settings#doctor), and you can check again at any time. When something needs attention, it shows on [Admin Home](/docs/admin#needs-your-attention) and as a badge beside Doctor in the Admin menu.
 
-![Doctor: “1 thing needs attention, 7 to keep an eye on”, marked 1, with when it last checked and Check Again; the area Network and sign-in, open, with a finding to keep an eye on, “Phones can’t find BookCore by themselves”, with why and what to do, marked 2, and its Not Now button, marked 3; a second finding, “There’s only one administrator”, with Open Users; and 1 Check Passed, folded, marked 4. The area Storage follows.](doctor "Doctor")
+![Doctor: “7 things to keep an eye on”, marked 1, with when it last checked and Check Again; the area Network and sign-in, open, with a finding to keep an eye on, “Phones can’t find BookCore by themselves”, with why and what to do, marked 2, and its Not Now button, marked 3; a second finding, “There’s only one administrator”, with Open Users; and 1 Check Passed, folded, marked 4. The area Storage follows.](doctor "Doctor")
 
 ## Reading the Results
 

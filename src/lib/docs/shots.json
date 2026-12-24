@@ -11,6 +11,14 @@
 		"width": 2560,
 		"height": 2400
 	},
+	"backups": {
+		"width": 2560,
+		"height": 1968
+	},
+	"backups-restore": {
+		"width": 2560,
+		"height": 2000
+	},
 	"changes": {
 		"width": 2560,
 		"height": 1520

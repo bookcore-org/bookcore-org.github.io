@@ -38,6 +38,14 @@ Changes take effect when you choose **Save** at the foot of the page. **Find a S
 
 - **Keep a History of How Much of the Computer BookCore Uses**: a small record each minute of memory, processor use, requests and disk space, shown under History on [Server Status](/docs/admin/status). Nothing in it says who did what. Default setting is On.
 
+## Backups
+
+Copies of the database, as [Backups](/docs/admin/backups) shows them.
+
+- **Backups Kept**: the newest this many of each kind are kept, plus those marked Keep. From 1 to 100. Default setting is 3.
+- **Daily Backup**: take a backup every day, at the hour below. Default setting is On.
+- **Hour of the Daily Backup**: on the server’s clock. Default setting is 3 AM.
+
 ## Doctor
 
 [Doctor](/docs/admin/doctor) checks the whole setup every day, and tells you when a disk is running low on space.

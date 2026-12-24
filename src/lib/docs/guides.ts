@@ -21,7 +21,7 @@ export const ADMIN_GROUPS: AdminGroup[] = [
 	{ name: m.docs_group_people(), note: m.docs_group_people_note(), pages: ['users', 'reading-defaults'] },
 	{ name: m.docs_group_connections(), note: m.docs_group_connections_note(), pages: ['import', 'details-sources'] },
 	{ name: m.docs_group_extensions(), note: m.docs_group_extensions_note(), pages: ['plugins', 'models'] },
-	{ name: m.docs_group_server(), note: m.docs_group_server_note(), pages: ['settings', 'status', 'doctor'] }
+	{ name: m.docs_group_server(), note: m.docs_group_server_note(), pages: ['settings', 'status', 'doctor', 'backups'] }
 ];
 
 /** Every guide's name, Admin home first, then in the menu's order */
