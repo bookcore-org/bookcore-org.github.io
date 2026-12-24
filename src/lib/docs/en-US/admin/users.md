@@ -2,15 +2,15 @@
 
 Who can sign in, and what they may do: people, groups and roles.
 
+Each person has their own reading places, highlights, notes, collections and settings, and a role, which says what they may do.
+
 ::: draft
 
-Each person has their own reading places, highlights, notes, collections and settings. The page has three tabs: **Users**, **Groups** and **Roles**. Each library’s card under [Libraries](/docs/admin/libraries) says who can see it.
+The page has three tabs: **Users**, **Groups** and **Roles**. Each library’s card under [Libraries](/docs/admin/libraries) says who can see it.
 
 :::
 
 ![The Users page: the Add User button, marked 1; the list of users, with each one’s username, email, role and when they were added, marked 2: admin, an Admin, with “You can’t delete yourself.”; and reader, a User, whose Edit and Delete are marked 3.](users "Users")
-
-::: draft
 
 ## Adding a User
 
@@ -19,24 +19,19 @@ Each person has their own reading places, highlights, notes, collections and set
 - **Username**: what they sign in with.
 - **Email**
 - **Password**: their first password. They can change it on their Account page.
-- **Role**:
-  - **Reader**: reads, and keeps their own places, highlights, notes, collections and settings.
-  - **Administrator**: also sees Admin, and can change everything on it.
-  - A role made under **Roles**, below.
+- **Role**: **Reader**, **Librarian** or **Administrator**, described under [Roles](#roles) below. Default setting is Reader.
 
 **Add User** under the form adds them. Choose **Cancel** to close the form.
 
-:::
-
-::: draft
-
 ## The List
 
-Each row **(2)** shows the username with the email under it, the role, the groups, and when the user was added. With more than one user, the list can be sorted; the order is remembered for you, on every device.
-
-:::
+Each row **(2)** shows the username with the email under it, the role, and when the user was added. With more than one user, the list can be sorted; the order is remembered for you, on every device.
 
 ::: draft
+
+Each row also shows the groups the user is in.
+
+:::
 
 ## Editing a User
 
@@ -44,14 +39,17 @@ Each row **(2)** shows the username with the email under it, the role, the group
 
 - **Email**
 - **Role**: changing it asks for **Your Password**, your own, to confirm.
-- **Groups**: the server groups they’re in.
 - **New password (optional)**: sets a new password for them, for when they’ve forgotten theirs.
+
+::: draft
+
+**Groups**, in the same row, sets the server groups they’re in.
+
+:::
 
 In your own row, your role can’t be changed, and **Change Your Password in Account** goes to where you change your own password, with the one you have.
 
 **Save** keeps the changes; **Cancel** leaves the row as it was.
-
-:::
 
 ## Deleting a User
 
@@ -69,11 +67,19 @@ People can also make groups of their own on their Account page, under My Groups,
 
 :::
 
-::: draft
-
 ## Roles
 
-The **Roles** tab lists the roles: **Administrator** and **Reader**, built in, and any you make. A role is a set of permissions: Manage Libraries, Edit Titles’ Details, Upload Titles, Review Duplicates, Manage Users, Restore Backups, Manage Plugins, Change Server Settings and See Doctor. A role can be given to people and to groups. See [Give People Roles](/docs/how-to/roles).
+A role is a set of permissions. BookCore has three built in:
+
+- **Reader**: reads, and keeps their own places, highlights, notes, collections and settings. No Admin pages.
+- **Librarian**: also looks after libraries and titles, in Admin: Libraries, Types, Arrange, Import from Other Programs and Details Sources; and Duplicates, Details Reviews, Panel Reports and editing titles’ details.
+- **Administrator**: every permission: also Users, Reading Defaults, Changes, Plugins, Models, Settings, Status, Doctor and Backups.
+
+Someone with a role sees only the Admin pages it opens, and the server checks every permission itself, on the web and in the apps. See [Give People Roles](/docs/how-to/roles).
+
+::: draft
+
+The **Roles** tab lists the roles, built in and any you make, and a role can be given to groups as well as people.
 
 :::
 

@@ -42,9 +42,11 @@ Yes. Kobo Sync sends the titles you choose to a Kobo e-reader, and keeps your pl
 
 ### Can Several People Use One BookCore?
 
+Yes. Each person has their own account, with their own reading places, highlights, notes, collections and settings, and a role: Reader, Librarian or Administrator. See [Add a User](/docs/how-to/add-user).
+
 ::: draft
 
-Yes. Each person has their own account, with their own reading places, highlights, notes, collections and settings. You choose who sees each library, so a Kids library can be for the children alone, and people can share collections with each other, with groups, or with everyone. See [Add a User](/docs/how-to/add-user) and [Choose Who Sees a Library](/docs/how-to/library-access).
+You choose who sees each library, so a Kids library can be for the children alone, and people can share collections with each other, with groups, or with everyone. See [Choose Who Sees a Library](/docs/how-to/library-access).
 
 :::
 
