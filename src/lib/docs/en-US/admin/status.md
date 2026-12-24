@@ -13,7 +13,7 @@ The page updates by itself every few seconds. **Pause** stops the updates, for r
 - **Memory in use** now, and the **Most used since it started**.
 - **Memory limit of its container**, under Docker, and **Memory of the computer**.
 - The size of the **Database**, and of **Covers, pages and search**.
-- **Free Room on the Disk**
+- **Free Disk Space**
 - The cache: chapters and pages made ready to read. **Clear the Cache** is safe: everything is made again when it’s needed, so titles may open more slowly for a while.
 
 ## Work in Hand

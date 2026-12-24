@@ -10,11 +10,11 @@ A setting chosen here is used by everyone who hasn’t chosen their own. A perso
 
 Each setting, such as Theme **(1)**, is the one people see in the reader, with the same choices:
 
-- **Theme**: System (follows the device’s light or dark mode), Light, Sepia or Dark. System at first.
-- **Font**: Serif, Sans-serif, Georgia, Palatino, Times New Roman, Arial, Verdana or Monospace. Serif at first.
+- **Theme**: System (follows the device’s light or dark mode), Light, Sepia or Dark. Default setting is System.
+- **Font**: Serif, Sans-serif, Georgia, Palatino, Times New Roman, Arial, Verdana or Monospace. Default setting is Serif.
 - **Weight**: how bold the text is.
 - **Line Spacing** and **Letter Spacing**
-- **Page Turn**: Slide, Flip or None. Slide at first.
+- **Page Turn**: Slide, Flip or None. Default setting is Slide.
 - **Highlight Style**: Highlight, Underline, Strikethrough or Squiggle; and **Highlight Color**.
 - **Line Drawings**: Match the Theme, so a drawing’s white becomes the page color in Dark, or As Drawn.
 

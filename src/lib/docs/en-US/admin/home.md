@@ -42,7 +42,7 @@ Four facts about the server **(4)**:
 
 - **Version**: the version of BookCore and its build number.
 - **Titles**: how many titles are on the shelves, in every library. A title kept in several versions counts once.
-- **Disk Free**: the free room on the disk that holds BookCore’s data folder.
+- **Disk Free**: the free space on the disk that holds BookCore’s data folder.
 - **Last Backup**: when the newest backup in the data folder was made, or “None yet”.
 
 **Open Server Status** goes to [Status](/docs/admin/status) for the full picture.

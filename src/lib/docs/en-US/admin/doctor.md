@@ -10,7 +10,7 @@ Doctor checks everything once a day, at the hour set under [Server Settings](/do
 
 At the top **(1)**: how many things need attention and how many to keep an eye on, when Doctor last checked, and **Check Again**.
 
-Findings are grouped by area, each a heading that folds, with how many findings in it need you: Network and sign-in, Storage, Libraries and files, Database, Backups, Plugins, Models, Background work, and Versions. An area with something to look at is open at first. Each finding **(2)** has a status, a title, why it matters and how to fix it:
+Findings are grouped by area, each a heading that folds, with how many findings in it need you: Network and sign-in, Storage, Libraries and files, Database, Backups, Plugins, Models, Background work, and Versions. An area with something to look at is open when the page opens. Each finding **(2)** has a status, a title, why it matters and how to fix it:
 
 - **Needs attention**: something is wrong, or soon will be.
 - **Keep an eye on**: fine for now, but worth watching.
@@ -35,7 +35,7 @@ Many findings have a button to act on them, such as **Scan Now**, **Clear the Ca
 
 **Storage**
 
-- Free room on the disk of the data folder and of each library, against the limits set under [Server Settings](/docs/admin/settings#doctor).
+- Free space on the disk of the data folder and of each library, against the limits set under [Server Settings](/docs/admin/settings#doctor).
 - Whether BookCore can write to its data folder, the size of the database and how fast it grows, the size of the cache, and anything left over from unfinished work.
 
 **Libraries and files**

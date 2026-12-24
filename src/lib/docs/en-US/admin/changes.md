@@ -2,7 +2,7 @@
 
 Every edit to titles’ details, and other changes administrators make, kept so you can see what happened and undo it.
 
-Changes are kept for 30 days at first; set how long under [Server Settings](/docs/admin/settings#changes).
+Changes are kept for 30 days by default; set how long under [Server Settings](/docs/admin/settings#changes).
 
 ![Changes: the list of changes, newest first: Edited “Little Women”, with Publisher and Publication Date under it; and Edited “The war of the worlds”, with Title and Sort As, which is marked 1; each with who made it and when.](changes "Changes")
 
