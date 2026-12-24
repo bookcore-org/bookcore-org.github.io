@@ -717,7 +717,7 @@
 		"height": 520,
 		"steps": [
 			{
-				"click": "button:text-is('New collection')"
+				"click": "button:text-is('New Collection')"
 			},
 			{
 				"fill": "input[aria-label='Name of the new collection']",

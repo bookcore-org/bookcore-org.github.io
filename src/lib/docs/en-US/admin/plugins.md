@@ -18,8 +18,9 @@ A plugin’s page holds its settings, such as a key for a source of details, whi
 
 ## On and Off
 
-**On and Off** **(2)** lists every plugin, with what it does and a switch. Those that come with BookCore include the readers of EPUB, MOBI, FictionBook, PDF and CBR files; Comics, Comic Panels and Game Rules; the sources of details; Line Drawings, Picture Descriptions and Reading Text on Pages; the OPDS Feed and Kobo Sync; and an importer for each program under [Import from Other Programs](/docs/admin/import).
+**On and Off** **(2)** lists every plugin, with what it does and a switch. Those that come with BookCore include the readers of EPUB, MOBI, FictionBook, PDF and CBR files; Comics, Comic Panels and Game Rules; the sources of details; Line Drawings, Picture Descriptions and Reading Text on Pages; the OPDS Feed and Kobo Sync; Markdown, for libraries of Documents; QR Code Links; and an importer for each program under [Import from Other Programs](/docs/admin/import).
 
+Kobo Sync, Markdown and the OPDS Feed start off; turn them on here when you want them.
 
 - **Off** stops the plugin: its pages, actions and background work are stopped. Its settings and files are kept, and turning it on again brings it back as it was. A library whose plugin is off is seen only by administrators, and its titles can’t be opened.
 - A plugin BookCore needs can’t be turned off, and says so.

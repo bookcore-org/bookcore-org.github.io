@@ -2,7 +2,7 @@
 
 Bring another program’s library into BookCore: each title’s details, how far people read it, and their shelves.
 
-Each importer is a plugin of its own: BookOrbit, Calibre (and Calibre-Web), Goodreads, Grimmory or BookLore, Kavita, Komga, KOReader, OPDS catalogs, Readest, StoryGraph and Tome. Each brings what that program keeps: details, reading progress, finished titles, shelves as collections, highlights and notes, reading time, ratings or reviews. An importer whose plugin is off isn’t listed; turn it on under [Plugins](/docs/admin/plugins), where it’s named as “Calibre and Calibre-Web Import”, “Goodreads Import” and so on.
+Each importer is a plugin of its own: BookOrbit, Calibre (and Calibre-Web), Calibre-Web Automated, Codex, Goodreads, Grimmory or BookLore, Kavita, Komga, KOReader, KOReader Sync Server, OPDS catalogs, Readest, StoryGraph, Stump and Tome. Each brings what that program keeps: details, reading progress, finished titles, shelves as collections, highlights and notes, reading time, ratings or reviews. An importer whose plugin is off isn’t listed; turn it on under [Plugins](/docs/admin/plugins), where it’s named as “Calibre and Calibre-Web Import”, “Goodreads Import” and so on.
 
 Nothing is changed in the other program. Titles are matched to the titles BookCore has already; the files of titles not here can be copied over, only into a folder you choose and confirm. You review everything first, and the import can be undone as one change.
 

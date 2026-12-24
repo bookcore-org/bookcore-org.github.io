@@ -12,7 +12,7 @@ You need to be an administrator. A library is a set of folders of one type, such
 2. In the row at the top **(1)**, type a **Library name**, such as Novels.
 3. In **Folder**, type where the titles are, as the server sees it, such as `/books/novels`. Or choose **Browse…** to pick a folder on the server, then **Use This Folder**.
 4. Leave **Where its files are** at **In a folder of yours**.
-5. Under **What the library holds**, choose its type: Books, Magazines, Comics, Tabletop Game Rules, Role-Playing Games, or a type of your own.
+5. Under **What the library holds**, choose its type: Books, Magazines, Comics, Tabletop Game Rules, Role-Playing Games, Documents (with the Markdown plugin), or a type of your own.
 6. Choose **Add Library**. Its card appears below the others, with 0 titles.
 7. On the card, choose **Scan** **(3)**. BookCore reads the folder, and the card shows how many titles it found.
 

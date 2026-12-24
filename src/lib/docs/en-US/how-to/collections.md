@@ -2,20 +2,23 @@
 
 Gather titles from any library into a list of your own, and share it if you like.
 
+Anyone can make collections. A new one is seen only by you, unless you tick **Share With Everyone**. Only you change it, rename it or remove it.
+
 ::: draft
 
-Anyone can make collections. A new one is seen only by you, until you share it with chosen people and groups, or with everyone. Only you change it, rename it or remove it.
+You can also share a collection with chosen people and groups.
 
 :::
 
 ## Make One
 
-![The Collections page with the New collection dialog open: the name Bedtime Stories, marked 1; and Make, marked 3, beside Cancel.](howto-collection-new "New collection")
+![The Collections page with the New Collection dialog open: the name Bedtime Stories, marked 1; Share With Everyone, marked 2; and Make, marked 3, beside Cancel.](howto-collection-new "New Collection")
 
 1. Open **Collections**, in the bar on the left.
-2. Choose **New collection**.
+2. Choose **New Collection**.
 3. Type its name **(1)**.
-4. Choose **Make** **(3)**. Its page opens, with no titles yet.
+4. To let everyone on this BookCore see it, tick **Share With Everyone** **(2)**.
+5. Choose **Make** **(3)**. Its page opens, with no titles yet.
 
 ## Add Titles
 
@@ -59,11 +62,7 @@ Something shared with you by name or through a group comes as an offer, with a n
 
 :::
 
-::: draft
-
 ## Change or Remove a Collection
 
-On the collection’s page, the pencil changes its name and description, and **Share** who sees it. **Remove collection** removes the collection only: its titles stay in the library.
-
-:::
+On the collection’s page, the pencil changes its **Name**, its **Description** and **Share With Everyone**. **Remove collection** removes the collection only: its titles stay in the library.
 

@@ -16,7 +16,7 @@ The only place BookCore writes files is its own: an Upload Folder, for titles up
 
 ### Which Kinds of Files Can It Read?
 
-EPUB, PDF, MOBI, AZW3 and FB2 books, and comics as CBZ, CBR and CB7. Titles locked by their seller (DRM) are listed, but can’t be opened. Kinds of file are plugins, so more can be added.
+EPUB and KEPUB, PDF, MOBI, PRC, AZW and AZW3, and FB2, FBZ and .fb2.zip books; comics as CBZ, CBR and CB7; and, with the Markdown plugin, Markdown (.md) documents. Kindle books in KFX or Topaz, and titles locked by their seller (DRM), are listed, but can’t be opened. Kinds of file are plugins, so more can be added.
 
 ### What Happens When a File Disappears?
 

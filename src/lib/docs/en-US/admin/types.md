@@ -2,7 +2,7 @@
 
 What each kind of library holds: its words, the categories of its files and the fields its titles have.
 
-Every library has a type, such as Books, Magazines, Comics, Tabletop Game Rules or Role-Playing Games. A type says what its titles are called, how its files are kept together, what each title has besides its usual details, and how BookCore reads its file names. Changes to a type apply to every library of that type, at once.
+Every library has a type, such as Books, Magazines, Comics, Tabletop Game Rules, Role-Playing Games or Documents. A type says what its titles are called, how its files are kept together, what each title has besides its usual details, and how BookCore reads its file names. Changes to a type apply to every library of that type, at once.
 
 ![The Types page: the New Type form, with Name, Start From, New Type and Import…, marked 1; the list of types, Books and Magazines built into BookCore, Comics from the plugin “comics”, and Tabletop Game Rules and Role-Playing Games from the plugin “game_rules”, each with how many libraries are of it, marked 2; and the Edit and Export buttons of Books, marked 3.](types "Types")
 
@@ -11,7 +11,7 @@ Every library has a type, such as Books, Magazines, Comics, Tabletop Game Rules 
 Each type in the list **(2)** shows its name, how many libraries are of it, and where it comes from:
 
 - **Built into BookCore**
-- **From the plugin “…”**: added by a plugin, as Comics is by “comics”, and Tabletop Game Rules and Role-Playing Games are by “game_rules”.
+- **From the plugin “…”**: added by a plugin, as Comics is by “comics”, Tabletop Game Rules and Role-Playing Games are by “game_rules”, and Documents is by “markdown”.
 - **Made here**: made by an administrator.
 
 **Changed here** marks a built-in or plugin type that has been changed on this server.

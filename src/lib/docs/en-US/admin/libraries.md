@@ -2,7 +2,7 @@
 
 Add the folders your titles are in, scan them, and choose how each library notices new files.
 
-A library is a set of folders of one type: books, comics, magazines, tabletop games, or a type a plugin adds. BookCore reads the files in a library’s folders and never moves, renames or changes them.
+A library is a set of folders of one type: books, comics, magazines, tabletop games, documents (with the Markdown plugin), or a type a plugin adds. BookCore reads the files in a library’s folders and never moves, renames or changes them.
 
 ::: draft
 

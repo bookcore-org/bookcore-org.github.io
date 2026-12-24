@@ -4,6 +4,8 @@ The websites BookCore asks for titles’ details, which are on, and the order th
 
 When you look up a title’s details, BookCore asks these sources in order. Each source comes with a plugin, and is offered while it’s on: Hardcover, Open Library, Google Books, BoardGameGeek, Comic Vine, Grand Comics Database™, RPGGeek (with the BoardGameGeek and RPGGeek plugin) and Metron. Some need a key or an account of your own.
 
+**Wikidata** is a source for authors only: who they are, and their photos, from Wikidata and Wikimedia Commons. The Game Rules plugin also uses it to find a game’s official rules.
+
 ![Details Sources: the numbered list, Open Library, Google Books, Hardcover, BoardGameGeek, Comic Vine, Grand Comics Database™, RPGGeek and Metron, each with a checkbox, and Google Books, Hardcover, Comic Vine and Metron marked Not set up, marked 1; the up and down arrows of Open Library, marked 2; and under the list, notes for each source that lacks a setting, such as Comic Vine, “Not given yet: API Key”, with Set Up, marked 3.](details-sources "Details Sources")
 
 ## The Order

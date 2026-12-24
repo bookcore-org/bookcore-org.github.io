@@ -21,7 +21,7 @@
 	<Section
 		id="books"
 		heading={m.f_books_h()}
-		items={[m.f_books_1(), m.f_books_2(), m.f_books_3(), m.f_books_4(), m.f_books_5(), m.f_books_6(), m.f_books_7()]}
+		items={[m.f_books_1(), m.f_books_2(), m.f_books_3(), m.f_books_4(), m.f_books_5(), m.f_books_6(), m.f_books_7(), m.f_books_8()]}
 	/>
 	<Section
 		id="comics"
@@ -41,7 +41,7 @@
 	<Section
 		id="reading"
 		heading={m.f_reading_h()}
-		items={[m.f_reading_1(), m.f_reading_2(), m.f_reading_3(), m.f_reading_4(), m.f_reading_5()]}
+		items={[m.f_reading_1(), m.f_reading_2(), m.f_reading_3(), m.f_reading_4(), m.f_reading_5(), m.f_reading_6(), m.f_reading_7()]}
 	/>
 	<Section
 		id="library"

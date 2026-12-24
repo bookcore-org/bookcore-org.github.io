@@ -11,12 +11,17 @@
 		{ name: m.plugins_with_panels_h(), text: m.plugins_with_panels() },
 		{ name: m.plugins_with_games_h(), text: m.plugins_with_games() },
 		{ name: m.plugins_with_details_h(), text: m.plugins_with_details() },
-		{ name: m.plugins_with_describe_h(), text: m.plugins_with_describe() }
+		{ name: m.plugins_with_describe_h(), text: m.plugins_with_describe() },
+		{ name: m.plugins_with_lineart_h(), text: m.plugins_with_lineart() },
+		{ name: m.plugins_with_ocr_h(), text: m.plugins_with_ocr() },
+		{ name: m.plugins_with_codes_h(), text: m.plugins_with_codes() },
+		{ name: m.plugins_with_markdown_h(), text: m.plugins_with_markdown() },
+		{ name: m.plugins_with_opds_h(), text: m.plugins_with_opds() },
+		{ name: m.plugins_with_kobo_h(), text: m.plugins_with_kobo() },
+		{ name: m.plugins_with_import_h(), text: m.plugins_with_import() }
 	];
 	const planned = [
-		{ name: m.plugins_plan_import_h(), text: m.plugins_plan_import() },
 		{ name: m.plugins_plan_catalog_h(), text: m.plugins_plan_catalog() },
-		{ name: m.plugins_plan_markdown_h(), text: m.plugins_plan_markdown() },
 		{ name: m.plugins_plan_sync_h(), text: m.plugins_plan_sync() },
 		{ name: m.plugins_plan_export_h(), text: m.plugins_plan_export() },
 		{ name: m.plugins_plan_notify_h(), text: m.plugins_plan_notify() }
