@@ -2,17 +2,16 @@
 
 Gather titles from any library into a list of your own, and share it if you like.
 
-Anyone can make collections of their own, which only they see. Administrators can also make collections shared with everyone, listed for everyone under Shared With Everyone, and only administrators change them.
+Anyone can make collections. A new one is seen only by you, until you share it with chosen people and groups, or with everyone. Only you change it, rename it or remove it.
 
 ## Make One
 
-![The Collections page with the New collection dialog open: the name Bedtime Stories, marked 1; Share With Everyone, ticked, marked 2; and Make, marked 3, beside Cancel.](howto-collection-new "New collection")
+![The Collections page with the New collection dialog open: the name Bedtime Stories, marked 1; and Make, marked 3, beside Cancel.](howto-collection-new "New collection")
 
 1. Open **Collections**, in the bar on the left.
 2. Choose **New collection**.
 3. Type its name **(1)**.
-4. If you’re an administrator and want everyone to see it, tick **Share With Everyone** **(2)**.
-5. Choose **Make** **(3)**. Its page opens, with no titles yet.
+4. Choose **Make** **(3)**. Its page opens, with no titles yet.
 
 ## Add Titles
 
@@ -26,6 +25,28 @@ Anyone can make collections of their own, which only they see. Administrators ca
 
 The collection is then shown on the title’s page; its × takes the title out again.
 
+## Share It
+
+1. On the collection’s page, choose **Share**.
+2. Choose who sees it:
+   - **Only Me**: no one else.
+   - **Chosen People**: start typing a name, and choose a person or a group from the list, your own groups too. Each is added as a chip; its × takes it off. Tick **Can Add Books** on a chip to let them add titles too.
+   - **Everyone**: everyone on this BookCore.
+3. The line below says who sees it, such as “Seen by: Household (3 people), Sam.”
+
+The change applies at once. People see only the titles in it from libraries they can see.
+
+## Collections Shared With You
+
+The **Collections** page lists:
+
+- **Yours**: the collections you made.
+- **Shared With You**: those people shared with you or your groups, by who shared them.
+- **Shared With Everyone**
+- **Declined**: those you said no to, which you can still add.
+
+Something shared with you by name or through a group comes as an offer, with a notification: choose **Add It** or **No Thanks**. No Thanks is silent: the sharer isn’t told, and still sees you in their list. A collection shared with everyone just appears, with no offer.
+
 ## Change or Remove a Collection
 
-On the collection’s page, the pencil changes its name, description and whether it’s shared. **Remove collection** removes the collection only: its titles stay in the library.
+On the collection’s page, the pencil changes its name and description, and **Share** who sees it. **Remove collection** removes the collection only: its titles stay in the library.

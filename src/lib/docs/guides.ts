@@ -26,7 +26,7 @@ export const ADMIN_GROUPS: Group[] = [
 
 /** The step-by-step guides, one task each, in groups */
 export const HOW_TO_GROUPS: Group[] = [
-	{ name: m.docs_howto_setup(), note: m.docs_howto_setup_note(), pages: ['add-library', 'scan', 'add-user', 'reset-password'] },
+	{ name: m.docs_howto_setup(), note: m.docs_howto_setup_note(), pages: ['add-library', 'scan', 'add-user', 'groups', 'roles', 'library-access', 'reset-password'] },
 	{ name: m.docs_howto_titles(), note: m.docs_howto_titles_note(), pages: ['edit-details', 'look-up-details', 'arrange-series', 'duplicates', 'remove-title', 'undo-change'] },
 	{ name: m.docs_howto_reading(), note: m.docs_howto_reading_note(), pages: ['collections', 'hide-title', 'reading-settings'] },
 	{ name: m.docs_howto_apps(), note: m.docs_howto_apps_note(), pages: ['phone', 'opds', 'kobo', 'away-from-home', 'tailscale-sign-in'] },

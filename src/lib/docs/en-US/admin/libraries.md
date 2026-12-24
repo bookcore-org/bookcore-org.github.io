@@ -2,7 +2,7 @@
 
 Add the folders your titles are in, scan them, and choose how each library notices new files.
 
-A library is a set of folders of one type: books, comics, magazines, tabletop games, or a type a plugin adds. BookCore reads the files in a library’s folders and never moves, renames or changes them. Everyone who can sign in sees every library.
+A library is a set of folders of one type: books, comics, magazines, tabletop games, or a type a plugin adds. BookCore reads the files in a library’s folders and never moves, renames or changes them. Each library says who can see it: everyone, or the people and groups you choose.
 
 ![The Libraries page: the Add Library row at the top, marked 1; the card of the library Classics, of the type Books, with 9 titles and when it was last scanned, marked 2; its Quick Scan button, the arrow beside it and its ⋮ menu, marked 3; and the card’s parts, Folders (/books/Classics, Read Only), Upload Folder, Scanning and Details, marked 4. The card of Magazines follows.](libraries "Libraries")
 
@@ -22,6 +22,8 @@ The row at the top **(1)** adds a library:
 ## A Library’s Card
 
 Each library has a card **(2)** with its name, its type, how many titles it holds, how many are missing, and when it was last scanned. If the last scan failed, the card says when and why. The pencil beside the name renames the library.
+
+**Who Can See It** sets who sees the library: **Everyone**, as every library starts, or **Chosen People and Groups**. Administrators always see every library. Someone who can’t see a library sees none of its titles, anywhere. See [Choose Who Sees a Library](/docs/how-to/library-access).
 
 If the library’s plugin is off, the card says so: only administrators see the library, and its titles can’t be opened until the plugin is turned on again under [Plugins](/docs/admin/plugins).
 
