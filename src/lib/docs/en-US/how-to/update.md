@@ -4,9 +4,31 @@ Move to a newer BookCore, with a backup first.
 
 You need the computer BookCore runs on, and a terminal. Updating brings the database up to date by itself; your book files are never touched.
 
-## With Docker Compose
+## With the Ready-Made Image
 
-If you set up BookCore with `docker compose`, as in [Quick Start](/docs/start), then in the `docker` folder of BookCore’s code:
+If you set up BookCore with `compose.yaml` and the image, as in [Quick Start](/docs/start), then in the folder with `compose.yaml`:
+
+1. Stop BookCore, and copy its data somewhere safe:
+
+   ```bash
+   docker compose down
+   cp -a data ../bookcore-data-before-update
+   ```
+
+2. Download the new version and start it:
+
+   ```bash
+   docker compose pull
+   docker compose up -d
+   ```
+
+3. Open BookCore in your browser. The first start after an update can take a little longer.
+
+If `compose.yaml` names a version instead of `latest`, change it to the new one before `docker compose pull`.
+
+## Built from Its Code
+
+If you built BookCore from its code with `docker compose`, then in its `docker` folder:
 
 1. Stop BookCore, and copy its data somewhere safe:
 

@@ -2,20 +2,33 @@
 
 Install BookCore with Docker, make the first account, add a library, and set up the rest.
 
-BookCore isn’t ready to download yet: these are the steps it installs with from its code, and they will be kept up to date as it gets ready. You need a computer that stays on, such as a home server, a mini PC or a NAS, with [Docker](https://docs.docker.com/get-docker/) and Compose (Docker Desktop has both) and [Git](https://git-scm.com).
+BookCore isn’t ready to download yet. From its first release, it comes as a ready-made image, `ghcr.io/bookcore-org/bookcore`; until then, you can build it from its code. You need a computer that stays on, such as a home server, a mini PC or a NAS, with [Docker](https://docs.docker.com/get-docker/) and Compose (Docker Desktop has both).
 
 ## Get BookCore
 
-Get the code, with the readers it includes, and go to its `docker` folder:
+Make a folder for BookCore, such as `bookcore` in your home folder, and in it a file named `compose.yaml`:
 
-```bash
-git clone --recurse-submodules https://github.com/hiive/bookcore.git
-cd bookcore/docker
+```yaml
+services:
+  bookcore:
+    image: ghcr.io/bookcore-org/bookcore:latest
+    hostname: bookcore
+    ports:
+      - "6060:6060"
+    volumes:
+      - ./data:/app/data
+      - ${BOOKS_DIR}:/books:ro
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+    restart: unless-stopped
 ```
+
+`latest` is the newest release. To stay on one release, put its version, such as `v1.0.0`, in place of `latest`.
 
 ## Say Where Your Titles Are
 
-In that `docker` folder, make a file named `.env` that says where your titles are. On Linux, also give the user and group that can read them; `id -u` and `id -g` tell you yours:
+In the same folder, make a file named `.env` that says where your titles are. On Linux, also give the user and group that can read them; `id -u` and `id -g` tell you yours:
 
 ```
 BOOKS_DIR=/path/to/your/books
@@ -26,15 +39,32 @@ PGID=1000
 What is mounted into BookCore:
 
 - Your folder of titles, at `/books`, **read-only**: BookCore can’t change your files.
-- `docker/data`, BookCore’s own data: the database, the covers and the key for signing in. This is the folder to back up. Keep it on a disk of the computer itself, not on a network share, where the database can break.
+- `data`, beside `compose.yaml`, BookCore’s own data: the database, the covers and the key for signing in. This is the folder to back up. Keep it on a disk of the computer itself, not on a network share, where the database can break.
 
 ## Start It
+
+```bash
+docker compose up -d
+```
+
+Docker downloads the image the first time. If the page doesn’t open afterward, `docker compose logs` says what went wrong.
+
+### Building It from Its Code Instead
+
+To build BookCore yourself, you also need [Git](https://git-scm.com). Get the code, with the readers it includes, and go to its `docker` folder:
+
+```bash
+git clone --recurse-submodules https://github.com/hiive/bookcore.git
+cd bookcore/docker
+```
+
+Its `docker-compose.yml` is already there. Make the same `.env` in that folder, then build and start it:
 
 ```bash
 docker compose up -d --build
 ```
 
-The first build takes some minutes. If the page doesn’t open afterward, `docker compose logs` says what went wrong.
+The first build takes some minutes. BookCore’s data is then in `docker/data`.
 
 ## Make the First Account
 
@@ -65,14 +95,14 @@ Then, as you need them:
 
 ## Phones and Reading Apps
 
-- **Phones**: give BookCore the address phones reach it at, so that it goes in their sign-in code. Under `environment` in `docker/docker-compose.yml`, add `BOOKCORE_ADDRESSES=http://192.168.1.20:6060` with your computer’s address, then `docker compose up -d`. See [Sign In on the Phone App](/docs/how-to/phone).
+- **Phones**: give BookCore the address phones reach it at, so that it goes in their sign-in code. Under `environment` in `compose.yaml` (`docker/docker-compose.yml` when built from its code), add `BOOKCORE_ADDRESSES=http://192.168.1.20:6060` with your computer’s address, then `docker compose up -d`. See [Sign In on the Phone App](/docs/how-to/phone).
 - **Reading apps** such as KOReader, Panels or Thorium: turn on the OPDS Feed plugin. See [Connect a Reading App](/docs/how-to/opds).
 - **Kobo e-readers**: turn on the Kobo Sync plugin. See [Sync a Kobo](/docs/how-to/kobo).
 - **Away from home**: use Tailscale or a reverse proxy with HTTPS, never plain HTTP. See [Read Away from Home](/docs/how-to/away-from-home).
 
 ## Updates
 
-See [Update BookCore](/docs/how-to/update): BookCore’s data is copied first, then the new version is built and started.
+See [Update BookCore](/docs/how-to/update): BookCore’s data is copied first, then the new version is downloaded, or built, and started.
 
 ## More Ways to Set It Up
 

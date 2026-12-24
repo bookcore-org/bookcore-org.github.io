@@ -20,7 +20,7 @@ After the first scan, BookCore notices new files in the folder by itself.
 
 ## With Docker
 
-In Docker, BookCore sees only the folders it is given. With `docker/docker-compose.yml`, your folder is at `/books`: give a library `/books`, or a folder inside it such as `/books/comics`. With `docker/run.sh`, each folder of titles is at the same path it has on the computer. See [Quick Start](/docs/start).
+In Docker, BookCore sees only the folders it is given. With the Compose file from [Quick Start](/docs/start), your folder is at `/books`: give a library `/books`, or a folder inside it such as `/books/comics`. With `docker/run.sh`, each folder of titles is at the same path it has on the computer. See [Quick Start](/docs/start).
 
 ## Different Kinds of Titles
 

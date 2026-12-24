@@ -6,7 +6,7 @@ Short answers to what people ask most about BookCore.
 
 ### Where Are My Files Kept?
 
-Where they are now. BookCore reads the folders you give it and leaves your files there. What BookCore knows about them, everyone’s reading places, highlights and notes, accounts, settings and covers, is in its own data folder: with Docker Compose, `docker/data`. That is the folder to back up.
+Where they are now. BookCore reads the folders you give it and leaves your files there. What BookCore knows about them, everyone’s reading places, highlights and notes, accounts, settings and covers, is in its own data folder: with Docker Compose, the `data` folder beside `compose.yaml`, or `docker/data` when built from its code. That is the folder to back up.
 
 ### Does BookCore Change My Files?
 
