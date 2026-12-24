@@ -4,7 +4,7 @@ Add the folders your titles are in, scan them, and choose how each library notic
 
 A library is a set of folders of one type: books, comics, magazines, tabletop games, or a type a plugin adds. BookCore reads the files in a library’s folders and never moves, renames or changes them. Everyone who can sign in sees every library.
 
-![The Libraries page: the Add Library row at the top, marked 1; a library’s card below it with its name and type, marked 2; its Scan button and ⋮ menu, marked 3; and the card’s parts, Folders, Upload Folder, Scanning and Details, marked 4.](libraries "Libraries")
+![The Libraries page: the Add Library row at the top, marked 1; the card of the library Classics, of the type Books, with 9 titles and when it was last scanned, marked 2; its Quick Scan button, the arrow beside it and its ⋮ menu, marked 3; and the card’s parts, Folders (/books/Classics, Read Only), Upload Folder, Scanning and Details, marked 4. The card of Magazines follows.](libraries "Libraries")
 
 ## Adding a Library
 
@@ -21,7 +21,7 @@ The row at the top **(1)** adds a library:
 
 ## A Library’s Card
 
-Each library has a card **(2)** with its name, its type, how many titles it holds, how many are missing, and when it was last scanned. If the last scan failed, the card says when and why. **Rename** changes its name.
+Each library has a card **(2)** with its name, its type, how many titles it holds, how many are missing, and when it was last scanned. If the last scan failed, the card says when and why. The pencil beside the name renames the library.
 
 If the library’s plugin is off, the card says so: only administrators see the library, and its titles can’t be opened until the plugin is turned on again under [Plugins](/docs/admin/plugins).
 
@@ -29,7 +29,7 @@ With more than one library, the cards can be sorted. The order is remembered for
 
 ## Scanning
 
-**Scan** reads the library’s files to find what is new, changed or gone **(3)**. The arrow beside it has more ways to scan:
+The scan button **(3)** runs the usual scan: **Scan** for a library never scanned, and **Quick Scan** after that. The arrow beside it opens every way to scan, each with what it reads:
 
 ![The Scan button’s menu, open, with Quick Scan, Scan, Force Full Rescan and Rebuild Reading Cache, each with a line on what it does, marked 1.](libraries-scan "More ways to scan")
 
@@ -40,11 +40,11 @@ With more than one library, the cards can be sorted. The order is remembered for
 
 A scan shows its progress on the card, and you can leave the page while it runs. Only one scan of a library runs at a time. Scans run in the background: people reading always come first.
 
-When a scan finds files it couldn’t read, or files that are online only (such as cloud files not yet downloaded), the card lists them under **What Could Not Be Read** and **Files That Are Online Only**.
+When a scan finds files it couldn’t read, the card says how many. Files that are online only, such as cloud files not yet downloaded, are not added; the card says how many and where, as “35 files are online only in Dropbox, so they weren’t added. Make them available offline, then scan again.” **Show Which 35 Files They Are** lists them, under **What Could Not Be Read** or **Files That Are Online Only**.
 
 ## The ⋮ Menu
 
-The ⋮ menu beside Scan **(3)** has the rarer actions:
+The ⋮ menu beside the scan button **(3)** has the rarer actions:
 
 - **Look Up Details**: looks for details for every title in the library, from the sources under [Details Sources](/docs/admin/details-sources). What is found waits under [Details Reviews](/docs/admin/details-reviews); nothing changes until you accept it.
 - **Titles With Details Missing**: opens the library, showing its titles that are missing any of their details, such as a cover or a description.
@@ -87,9 +87,9 @@ For a library whose titles are kept in groups, such as magazines, **Arrange** li
 
 **Defaults for New Files**, from the ⋮ menu, gives details to files that arrive in the library from now on: by a scan, by watching, by an upload or from a phone. Titles already there are not changed.
 
-![Defaults for New Files: a value for each detail, marked 1; When to Use it, marked 2; and Try a File Name at the foot, marked 3.](libraries-defaults "Defaults for New Files")
+![Defaults for New Files for Magazines, a library of magazines: Language, Tags, Publisher, Group, Kind and Edition, each with its value; the Language field, marked 1, and its choice When the File Doesn’t Say, marked 2; Save Defaults; and Try a File Name at the foot, marked 3.](libraries-defaults "Defaults for New Files")
 
-For each detail the library’s type offers **(1)**, such as Language or Tags, give a value and choose when to use it **(2)**:
+For each detail the library’s type offers, give a value **(1)** and choose when to use it **(2)**. A library of magazines, for example, offers Language, Tags, Publisher, Group, Kind and Edition; Group has no choice of when, as it’s only a suggestion.
 
 - **When the File Doesn’t Say**: used only when the file and its name give nothing.
 - **Always**: replaces what a file says of itself.

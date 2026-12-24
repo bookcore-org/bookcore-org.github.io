@@ -1,1 +1,114 @@
-{}
+{
+	"admin-home": {
+		"width": 2560,
+		"height": 3920
+	},
+	"arrange": {
+		"width": 3200,
+		"height": 1632
+	},
+	"arrange-patterns": {
+		"width": 2560,
+		"height": 2400
+	},
+	"changes": {
+		"width": 2560,
+		"height": 1520
+	},
+	"changes-one": {
+		"width": 2560,
+		"height": 1520
+	},
+	"details-reviews": {
+		"width": 2560,
+		"height": 1200
+	},
+	"details-reviews-one": {
+		"width": 2560,
+		"height": 2000
+	},
+	"details-sources": {
+		"width": 2560,
+		"height": 2000
+	},
+	"doctor": {
+		"width": 2560,
+		"height": 2300
+	},
+	"duplicates": {
+		"width": 2560,
+		"height": 1636
+	},
+	"duplicates-compare": {
+		"width": 2560,
+		"height": 2460
+	},
+	"import": {
+		"width": 2560,
+		"height": 1040
+	},
+	"libraries": {
+		"width": 2560,
+		"height": 2000
+	},
+	"libraries-defaults": {
+		"width": 2560,
+		"height": 2200
+	},
+	"libraries-scan": {
+		"width": 2560,
+		"height": 1040
+	},
+	"models": {
+		"width": 2560,
+		"height": 2300
+	},
+	"panel-reports": {
+		"width": 2560,
+		"height": 1800
+	},
+	"panel-reports-edit": {
+		"width": 2560,
+		"height": 1904
+	},
+	"plugins": {
+		"width": 2560,
+		"height": 3000
+	},
+	"plugins-page": {
+		"width": 2560,
+		"height": 1200
+	},
+	"reading-defaults": {
+		"width": 2560,
+		"height": 2000
+	},
+	"reading-defaults-modes": {
+		"width": 2560,
+		"height": 1272
+	},
+	"settings": {
+		"width": 2560,
+		"height": 2480
+	},
+	"status": {
+		"width": 2560,
+		"height": 2000
+	},
+	"types": {
+		"width": 2560,
+		"height": 1632
+	},
+	"types-edit": {
+		"width": 2560,
+		"height": 1600
+	},
+	"types-fields": {
+		"width": 2560,
+		"height": 1600
+	},
+	"users": {
+		"width": 2560,
+		"height": 1200
+	}
+}

@@ -4,21 +4,23 @@ BookCore checks its own setup: how it’s reached and signed in to, its disks, l
 
 Doctor checks everything once a day, at the hour set under [Server Settings](/docs/admin/settings#doctor), and you can check again at any time. When something needs attention, it shows on [Admin Home](/docs/admin#needs-your-attention) and as a badge beside Doctor in the Admin menu.
 
-![Doctor: when it last checked, with Check Again, marked 1; a check that needs attention, with why and what to do, marked 2; and the checks that passed, folded at the foot, marked 3.](doctor "Doctor")
+![Doctor: “1 thing needs attention, 7 to keep an eye on”, marked 1, with when it last checked and Check Again; the area Network and sign-in, open, with a finding to keep an eye on, “Phones can’t find BookCore by themselves”, with why and what to do, marked 2, and its Not Now button, marked 3; a second finding, “There’s only one administrator”, with Open Users; and 1 Check Passed, folded, marked 4. The area Storage follows.](doctor "Doctor")
 
 ## Reading the Results
 
-At the top **(1)**: when Doctor last checked, and **Check Again**. Each finding **(2)** has a status, a title, why it matters and how to fix it:
+At the top **(1)**: how many things need attention and how many to keep an eye on, when Doctor last checked, and **Check Again**.
+
+Findings are grouped by area, each a heading that folds, with how many findings in it need you: Network and sign-in, Storage, Libraries and files, Database, Backups, Plugins, Models, Background work, and Versions. An area with something to look at is open at first. Each finding **(2)** has a status, a title, why it matters and how to fix it:
 
 - **Needs attention**: something is wrong, or soon will be.
 - **Keep an eye on**: fine for now, but worth watching.
 - **Note**: information, not a fault.
-- **Good**: the check passed. Passed checks are folded together at the foot **(3)**.
+- **Good**: the check passed. Each area’s passed checks are folded together at its foot, as “7 Checks Passed” **(4)**.
 - **Can’t tell**: the check couldn’t finish, with why.
 
 Many findings have a button to act on them, such as **Scan Now**, **Clear the Cache**, **Remove Them** or **Open Libraries**, and **Details** with the facts behind them, which **Copy** puts on the clipboard. For a finding you know about:
 
-- **Not Now** puts it off for a week.
+- **Not Now** **(3)** puts it off for a week.
 - **It’s Fine** sets it aside for good. Set-aside findings are listed under **Set Aside**, where **Bring Back** returns one.
 
 ## What Doctor Checks

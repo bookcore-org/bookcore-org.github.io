@@ -4,7 +4,7 @@ Check and confirm where each file of a library goes: which magazine, series or g
 
 Arrange is for libraries whose titles are kept in groups: magazines, comics, tabletop games, or a type of your own with groups. The Admin menu has an Arrange link for each such library, by its name. BookCore suggests where each file goes, going by what the file says of itself, its folder and its file name. You fix anything that’s off, then confirm it. What you decide is remembered, even if a file is renamed or moved later. Your files on disk are never moved or changed.
 
-![Arrange for a library of magazines: the Library choice at the top, marked 1; a magazine’s rows of issues, with suggested numbers and dates in gray italics, marked 2; and the Confirm All button, marked 3.](arrange "Arrange")
+![Arrange for the library Golden Age Comics: the Library choice at the top, marked 1; the series Fantastic Comics, with 3 files from 1 folder, 3 Suggested, open, with Open its page, Confirm All 3, marked 3, and How Often It Comes Out; and its rows of issues 4, 5 and 6, each with its file, run, number, year, month, day, kind and edition, and Suggested, marked 2.](arrange "Arrange")
 
 ## Choosing the Library
 
@@ -24,9 +24,16 @@ At the top, what still needs a decision:
 
 ## A Group’s Rows
 
-Each group, such as a magazine or a comic series, lists its files in rows **(2)**: the file, its number, its date or year, its kind (Issue, Annual or Special), and its category or edition where the type has them. A count beside the group’s name says how many rows are **Suggested**, or **All Confirmed**.
+Each group, such as a magazine or a comic series, is listed by its name, with how many files it has, from how many folders, and how many of them are **Suggested**, or **All Confirmed**. Open it to see its files in rows **(2)**: the file, its run, its number, its year, month and day, its kind (Issue, Annual or Special), and its category or edition where the type has them.
 
-Numbers and dates in gray italics are suggested: predicted from how often the magazine comes out, or, for numbers, taken from the number at the end of the file’s name. **Accept** takes one; **Accept all … suggested** takes every one. Or type over them.
+Above the rows:
+
+- **Open its page**: the group’s own page, below.
+- **Join With**: choose another group and **Join** to move every file of this one into it.
+- **How Often It Comes Out**, for groups that come out one after another: Weekly, Every two weeks, Twice a month, Monthly, Every two months, Quarterly, Twice a year, Yearly or Irregular, and **Ended**. With a frequency, BookCore fills in the numbers and dates that follow from the issues it knows. Where the dates of the issues show one, it says so, as “it looks like it comes out yearly”, with **Use yearly**. Each run, such as Volumes, can have its own, or be the same as the group.
+- **Which Edition?**: when some files look like another edition of the group, choose the edition, or **No Edition**.
+
+Numbers and dates in gray italics, in a dashed box, are suggested: predicted from how often the magazine comes out, or, for numbers, taken from the number at the end of the file’s name. **Accept** takes one; **Accept all … suggested** (or **predicted**) takes every one. Or type over them.
 
 A row that is right as it is can be confirmed by itself, or all at once with **Confirm All** **(3)**. Confirmed rows stay as you left them: no scan or pattern changes them.
 
@@ -61,7 +68,7 @@ What you change for a group is kept for it. No file is changed.
 
 For file names BookCore doesn’t read by itself, **Name Patterns** describes them. BookCore already reads the common ways files are named; patterns are tried first, in the order shown. A pattern never changes anything you’ve confirmed.
 
-![Name Patterns: Your Patterns, marked 1; the Pattern field with the parts it can use, marked 2; and What It Would Read, the files it matches, marked 3.](arrange-patterns "Name Patterns")
+![Name Patterns for the library Magazines: Your Patterns, with none yet, marked 1; New Pattern, with the Pattern field, the magazine, run and kind the files go to, Save Pattern, and the parts a pattern can use, marked 2; and What It Would Read, marked 3.](arrange-patterns "Name Patterns")
 
 **Your Patterns** **(1)** lists the library’s patterns, each with **Edit** and **Remove**. **New Pattern** adds one:
 

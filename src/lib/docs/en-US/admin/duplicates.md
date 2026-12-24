@@ -4,11 +4,11 @@ Titles that look like copies of each other, to make versions of one title, hide,
 
 BookCore finds sets of titles that look alike, across every library. Nothing is done about them until you choose. Files on disk are never changed.
 
-![Duplicates: a set of titles with why they look alike, marked 1; each title’s file and its checkbox, marked 2; and the buttons for the set, marked 3.](duplicates "Duplicates")
+![Duplicates: the set Dracula, with why its titles look alike, “Same title and author”, marked 1; its two titles, each with a checkbox, its cover, its author, its folder and file name, its format and size, a Main Version choice and Hide This File, marked 2; and the Same Title, Not Duplicates and Compare buttons for the set, marked 3. The set The Time Machine follows, “Same file · Same title and author”.](duplicates "Duplicates")
 
 ## Why Titles Look Alike
 
-Each set **(1)** says why its titles were put together:
+Each set **(1)** says why its titles were put together, with every reason that applies, as “Same file · Same title and author”:
 
 - **Same file**: the files are the same, byte for byte.
 - **Same ISBN**
@@ -22,7 +22,7 @@ With many sets, they can be sorted; the order is remembered for you, on every de
 
 ## What You Can Do
 
-Each title in a set **(2)** shows its file, and is included in what you choose with its checkbox. A title that is already a version of another says so.
+Each title in a set **(2)** shows its cover, its people, its folder and file name, its format and size, and its ISBN where it has one, and is included in what you choose with its checkbox. A title that is already a version of another says so. The buttons for the set are under it **(3)**.
 
 - **Compare** opens the titles side by side. See below.
 - **Same Title** makes them versions of one title. The main version shows on shelves; the others are on its page. Choose which is the **Main Version** first.
@@ -31,8 +31,8 @@ Each title in a set **(2)** shows its file, and is included in what you choose w
 
 ## Comparing Titles
 
-**Compare** shows the titles side by side, to tell an update from another edition or a copy: their title, people, library, format, pages, file size, file date, file name, folder, ISBN, publisher, publication date, language, when each was added, and their description. **Differs** marks the rows where they aren’t the same.
+**Compare** shows the titles side by side, to tell an update from another edition or a copy: their title, people, library, format, pages, file size, file date, file name, folder, ISBN, publisher, publication date, language, when each was added, and their description. **Differs** marks the rows where they aren’t the same **(1)**.
 
-![Compare Titles: the titles side by side, with the rows that differ marked, marked 1; and Same Title? at the foot, marked 2.](duplicates-compare "Compare Titles")
+![Compare Titles for two copies of Dracula: their covers, file names and details side by side, with Differs beside File size and File name, marked 1; and Same Title? at the foot, with a choice of which to keep on the shelves and These Are One Title, marked 2.](duplicates-compare "Compare Titles")
 
 Under **Same Title?** **(2)**, choose which to **Keep on the Shelves**, then **These Are One Title**. They become versions of one title, and only the one you keep is on the shelves. **Split Off**, on the title’s page, takes a version out again.

@@ -4,7 +4,7 @@ Settings for the whole server: its name, where it writes, sign-in, offline readi
 
 Changes take effect when you choose **Save** at the foot of the page. **Find a Setting** at the top finds any setting of Admin by its name; see [Admin Home](/docs/admin#find-a-setting).
 
-![Server Settings: the Server Name field, marked 1; the Files section with Where BookCore Writes and Allow Writing Inside Library Folders, marked 2; and the Sign-In section, marked 3.](settings "Server Settings")
+![Server Settings, with Find a Setting at the top: the Server Name field, set to BookCore Demo, marked 1; the Files section, with Where BookCore Writes, Allow Writing Inside Library Folders, Largest File That Can Be Added and Type REMOVE to Confirm a Removal, marked 2; and the Sign-In section, marked 3.](settings "Server Settings")
 
 ## Server
 

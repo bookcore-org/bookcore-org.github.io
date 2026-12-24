@@ -4,7 +4,7 @@ Who can sign in: add people, change their email, role or password, and remove th
 
 Each person has their own reading places, highlights, notes, collections and settings. Everyone sees every library.
 
-![The Users page: the Add User button, marked 1; the list of users with each one’s role, marked 2; and the Edit and Delete buttons of a row, marked 3.](users "Users")
+![The Users page: the Add User button, marked 1; the list of users, with each one’s username, email, role and when they were added, marked 2: admin, an Admin, with “You can’t delete yourself.”; and reader, a User, whose Edit and Delete are marked 3.](users "Users")
 
 ## Adding a User
 

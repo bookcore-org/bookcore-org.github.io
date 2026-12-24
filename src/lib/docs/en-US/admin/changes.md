@@ -4,11 +4,11 @@ Every edit to titles’ details, and other changes administrators make, kept so 
 
 Changes are kept for 30 days at first; set how long under [Server Settings](/docs/admin/settings#changes).
 
-![Changes: the list of changes, each with what was changed, by whom and when, marked 1; and a change marked Undone, marked 2.](changes "Changes")
+![Changes: the list of changes, newest first: Edited “Little Women”, with Publisher and Publication Date under it; and Edited “The war of the worlds”, with Title and Sort As, which is marked 1; each with who made it and when.](changes "Changes")
 
 ## The List
 
-Each change **(1)** says what was done, such as “Edited ‘Dracula’”, “Edited 12 titles”, “Changed the type of Comics” or “Brought in 340 titles from Calibre”, with who did it and when. A change that has been undone is marked **Undone** **(2)**. The list goes on as you scroll.
+Each change **(1)** says what was done, such as “Edited ‘Dracula’”, “Edited 12 titles”, “Changed the type of Comics” or “Brought in 340 titles from Calibre”, with the details it changed under it, such as Title and Sort As, and who did it and when **(1)**. A change that has been undone is marked **Undone**. The list goes on as you scroll.
 
 What is kept here:
 
@@ -22,7 +22,7 @@ What is kept here:
 
 Open a change to see each value before and after it.
 
-![A change: each detail with its value before and after, marked 1; and the Undo This Change button, marked 2.](changes-one "A change")
+![The change Edited “The war of the worlds”: the title, with its details Title (now locked) and Sort As, Before “The war of the worlds” and After “The War of the Worlds”, marked 1; and the Undo This Change button above it, marked 2.](changes-one "A change")
 
 The table **(1)** lists each title, its details, and what each was **Before** and **After**; covers are shown as pictures. An import also lists the reading, collections and files it brought in.
 

@@ -1,0 +1,497 @@
+[
+	{
+		"name": "admin-home",
+		"path": "/admin",
+		"height": 1960,
+		"marks": [
+			{
+				"selector": "main [data-find-setting]",
+				"number": 1
+			},
+			{
+				"selector": "[data-admin-attention]",
+				"number": 2
+			},
+			{
+				"selector": "section[aria-labelledby=admin-everything]",
+				"number": 3
+			},
+			{
+				"selector": "[data-admin-glance]",
+				"number": 4
+			}
+		]
+	},
+	{
+		"name": "libraries",
+		"path": "/admin/libraries",
+		"height": 1000,
+		"marks": [
+			{
+				"selector": "[data-add-library]",
+				"number": 1
+			},
+			{
+				"selector": "article[data-library-name] header > div:first-child",
+				"number": 2
+			},
+			{
+				"selector": "article[data-library-name] header > div:nth-child(2)",
+				"number": 3
+			},
+			{
+				"selector": "article[data-library-name] > div.mt-3",
+				"number": 4
+			}
+		]
+	},
+	{
+		"name": "libraries-scan",
+		"path": "/admin/libraries",
+		"from": "article[data-library-name]",
+		"height": 520,
+		"steps": [
+			{
+				"click": "article[data-library-name] [data-scan-control] button[aria-haspopup=menu]",
+				"pause": 600
+			}
+		],
+		"marks": [
+			{
+				"selector": "[role=menu]:visible",
+				"number": 1
+			}
+		],
+		"keepScroll": true,
+		"viewport": 1000
+	},
+	{
+		"name": "libraries-defaults",
+		"path": "/admin/libraries/2/defaults",
+		"height": 1100,
+		"marks": [
+			{
+				"selector": "[data-default] input",
+				"number": 1
+			},
+			{
+				"selector": "[data-default] select",
+				"number": 2
+			},
+			{
+				"selector": "section[aria-labelledby=try-title]",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "types",
+		"path": "/admin/types",
+		"height": 900,
+		"marks": [
+			{
+				"selector": "form[aria-labelledby=new-type]",
+				"number": 1
+			},
+			{
+				"selector": "ul:has(> li[data-type])",
+				"number": 2
+			},
+			{
+				"selector": "li[data-type] > div:nth-child(2)",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "types-edit",
+		"path": "/admin/types/comics%3Acomics",
+		"from": "section[aria-labelledby=words-heading]",
+		"above": 40,
+		"height": 800,
+		"marks": [
+			{
+				"selector": "section[aria-labelledby=words-heading]",
+				"number": 1
+			}
+		]
+	},
+	{
+		"name": "types-fields",
+		"path": "/admin/types/comics%3Acomics",
+		"from": "section[aria-labelledby=fields-heading]",
+		"above": 40,
+		"height": 800,
+		"marks": [
+			{
+				"selector": "[data-field]",
+				"number": 1
+			}
+		]
+	},
+	{
+		"name": "arrange",
+		"path": "/admin/arrange?library=4",
+		"height": 1300,
+		"steps": [
+			{
+				"click": "details summary:has-text('Fantastic Comics')",
+				"pause": 800
+			}
+		],
+		"marks": [
+			{
+				"selector": "main select",
+				"number": 1
+			},
+			{
+				"selector": "details:has(summary:has-text('Fantastic Comics')) table",
+				"number": 2
+			},
+			{
+				"selector": "details:has(summary:has-text('Fantastic Comics')) button:has-text('Confirm All')",
+				"number": 3
+			}
+		],
+		"width": 1600
+	},
+	{
+		"name": "arrange-patterns",
+		"path": "/admin/arrange/patterns?library=2",
+		"height": 1200,
+		"marks": [
+			{
+				"selector": "section[aria-labelledby=saved-heading]",
+				"number": 1
+			},
+			{
+				"selector": "form[aria-labelledby=form-heading]",
+				"number": 2
+			},
+			{
+				"selector": "section[aria-labelledby=preview-heading]",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "duplicates",
+		"path": "/admin/duplicates",
+		"height": 820,
+		"marks": [
+			{
+				"selector": "main section[aria-label] > div:first-child > p",
+				"number": 1
+			},
+			{
+				"selector": "main section[aria-label] ul",
+				"number": 2
+			},
+			{
+				"selector": "main section[aria-label] > div.mt-3",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "duplicates-compare",
+		"path": "/admin/compare?ids=6&ids=7",
+		"height": 1320,
+		"marks": [
+			{
+				"selector": "[data-scrolls-sideways]",
+				"number": 1
+			},
+			{
+				"selector": "main fieldset",
+				"number": 2
+			}
+		]
+	},
+	{
+		"name": "details-reviews",
+		"path": "/admin/details-reviews",
+		"height": 600,
+		"marks": [
+			{
+				"selector": "main a[href^='/admin/details-reviews/'] >> nth=0",
+				"number": 1
+			}
+		]
+	},
+	{
+		"name": "details-reviews-one",
+		"path": "/admin/details-reviews/1",
+		"height": 1000,
+		"marks": [
+			{
+				"selector": "main li:has(button:text-is('Accept')) >> nth=0",
+				"number": 1
+			},
+			{
+				"selector": "main li:has(button:text-is('Accept')) >> nth=0 >> button:text-is('Accept') >> xpath=..",
+				"number": 2
+			},
+			{
+				"selector": "main button:text-is('Accept All') >> xpath=..",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "panel-reports",
+		"path": "/admin/panel-reports",
+		"height": 900,
+		"marks": [
+			{
+				"selector": "main li:has(:text-is('Edit Panels')) >> nth=0",
+				"number": 1
+			},
+			{
+				"selector": "main li:has(:text-is('Edit Panels')) >> nth=0 >> :text-is('Open Page') >> xpath=..",
+				"number": 2
+			},
+			{
+				"selector": "section:has(h2:text-is('Hand-Made Panels'))",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "panel-reports-edit",
+		"path": "/admin/panel-reports/17/5",
+		"height": 1000,
+		"steps": [
+			{
+				"pause": 1500
+			}
+		],
+		"marks": [
+			{
+				"selector": "main img",
+				"number": 1
+			},
+			{
+				"selector": "section[aria-labelledby=reading-order-heading]",
+				"number": 2
+			},
+			{
+				"selector": "button:text-is('Save') >> xpath=..",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "changes",
+		"path": "/admin/changes",
+		"height": 760,
+		"marks": [
+			{
+				"selector": "[data-change-set] >> nth=1",
+				"number": 1
+			}
+		]
+	},
+	{
+		"name": "changes-one",
+		"path": "/admin/changes/1",
+		"height": 760,
+		"marks": [
+			{
+				"selector": "main table",
+				"number": 1
+			},
+			{
+				"selector": "button:has-text('Undo This Change')",
+				"number": 2
+			}
+		]
+	},
+	{
+		"name": "users",
+		"path": "/admin/users",
+		"height": 600,
+		"marks": [
+			{
+				"selector": "main button:text-is('Add User')",
+				"number": 1
+			},
+			{
+				"selector": "main table",
+				"number": 2
+			},
+			{
+				"selector": "main table tbody tr:has(button:text-is('Delete')) td:last-child",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "reading-defaults",
+		"path": "/admin/reading",
+		"height": 1000,
+		"marks": [
+			{
+				"selector": "#setting-theme",
+				"number": 1
+			},
+			{
+				"selector": "#setting-theme p:has(button)",
+				"number": 2
+			}
+		]
+	},
+	{
+		"name": "reading-defaults-modes",
+		"path": "/admin/reading",
+		"from": "section[aria-labelledby=modes-heading]",
+		"above": 40,
+		"height": 700,
+		"marks": [
+			{
+				"selector": "section[aria-labelledby=modes-heading]",
+				"number": 1
+			}
+		]
+	},
+	{
+		"name": "import",
+		"path": "/admin/import",
+		"from": "section[data-importer]:has(h2:text-is('Calibre'))",
+		"above": 24,
+		"height": 520,
+		"marks": [
+			{
+				"selector": "section[data-importer]:has(h2:text-is('Calibre')) > p",
+				"number": 1
+			},
+			{
+				"selector": "section[data-importer]:has(h2:text-is('Calibre')) input >> nth=0",
+				"number": 2
+			},
+			{
+				"selector": "section[data-importer]:has(h2:text-is('Calibre')) button:has-text('Read Library')",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "details-sources",
+		"path": "/admin/details-sources",
+		"height": 1000,
+		"marks": [
+			{
+				"selector": "main ol",
+				"number": 1
+			},
+			{
+				"selector": "button[aria-label='Try Open Library earlier'] >> xpath=..",
+				"number": 2
+			},
+			{
+				"selector": "[data-unset][aria-label='Comic Vine settings']",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "plugins",
+		"path": "/admin/plugins",
+		"height": 1500,
+		"marks": [
+			{
+				"selector": "ul[aria-label='Plugins’ pages']",
+				"number": 1
+			},
+			{
+				"selector": "section[aria-labelledby=plugins-switches] h2",
+				"number": 2
+			}
+		]
+	},
+	{
+		"name": "plugins-page",
+		"path": "/admin/plugins/hardcover",
+		"height": 600
+	},
+	{
+		"name": "models",
+		"path": "/admin/models",
+		"height": 1150,
+		"marks": [
+			{
+				"selector": "[data-acceleration]",
+				"number": 1
+			},
+			{
+				"selector": "[data-model-servers]",
+				"number": 2
+			},
+			{
+				"selector": "[data-need] >> nth=0",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "settings",
+		"path": "/admin/settings",
+		"height": 1240,
+		"marks": [
+			{
+				"selector": "#setting-server_name",
+				"number": 1
+			},
+			{
+				"selector": "#settings-files",
+				"number": 2
+			},
+			{
+				"selector": "#settings-sign-in",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "status",
+		"path": "/admin/status",
+		"height": 1000,
+		"marks": [
+			{
+				"selector": "section[aria-labelledby=status-memory]",
+				"number": 1
+			},
+			{
+				"selector": "section[aria-labelledby=status-work]",
+				"number": 2
+			},
+			{
+				"selector": "section:has(> h2:text-is('Panels'))",
+				"number": 3
+			}
+		]
+	},
+	{
+		"name": "doctor",
+		"path": "/admin/doctor",
+		"height": 1150,
+		"marks": [
+			{
+				"selector": "[data-doctor-summary]",
+				"number": 1
+			},
+			{
+				"selector": "[data-doctor-area=network] li[data-finding] >> nth=0",
+				"number": 2
+			},
+			{
+				"selector": "[data-doctor-area=network] li[data-finding] [data-status-word] ~ div button >> nth=0",
+				"number": 3
+			},
+			{
+				"selector": "[data-doctor-area=network] [data-doctor-passed] summary",
+				"number": 4
+			}
+		]
+	}
+]
