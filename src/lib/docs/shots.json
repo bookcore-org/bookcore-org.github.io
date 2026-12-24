@@ -51,6 +51,78 @@
 		"width": 2560,
 		"height": 2460
 	},
+	"howto-collection-add": {
+		"width": 2560,
+		"height": 1800
+	},
+	"howto-collection-new": {
+		"width": 2560,
+		"height": 1040
+	},
+	"howto-doctor-set-aside": {
+		"width": 2560,
+		"height": 504
+	},
+	"howto-edit-details": {
+		"width": 2560,
+		"height": 1720
+	},
+	"howto-hidden": {
+		"width": 2560,
+		"height": 640
+	},
+	"howto-hide": {
+		"width": 2560,
+		"height": 1600
+	},
+	"howto-kobo": {
+		"width": 2560,
+		"height": 1040
+	},
+	"howto-kobos": {
+		"width": 2560,
+		"height": 1120
+	},
+	"howto-look-up-choose": {
+		"width": 2560,
+		"height": 2000
+	},
+	"howto-look-up-results": {
+		"width": 2560,
+		"height": 1400
+	},
+	"howto-missing": {
+		"width": 2560,
+		"height": 480
+	},
+	"howto-missing-delete": {
+		"width": 2560,
+		"height": 1600
+	},
+	"howto-opds": {
+		"width": 2560,
+		"height": 1040
+	},
+	"howto-phone": {
+		"width": 2560,
+		"height": 880
+	},
+	"howto-plugin-switch": {
+		"width": 2560,
+		"height": 236
+	},
+	"howto-reading-settings": {
+		"width": 2560,
+		"height": 1120
+	},
+	"howto-reset-password": {
+		"width": 2560,
+		"height": 1440
+	},
+	"howto-series": {
+		"width": 2560,
+		"height": 1720
+	},
 	"import": {
 		"width": 2560,
 		"height": 1040
@@ -98,6 +170,10 @@
 	"settings": {
 		"width": 2560,
 		"height": 2480
+	},
+	"start-first-account": {
+		"width": 2560,
+		"height": 1060
 	},
 	"status": {
 		"width": 2560,

@@ -30,7 +30,33 @@ const pages = [
 	'/docs/admin/settings',
 	'/docs/admin/status',
 	'/docs/admin/doctor',
-	'/docs/admin/backups'
+	'/docs/admin/backups',
+	'/docs/start',
+	'/docs/faq',
+	...[
+		'add-library',
+		'scan',
+		'add-user',
+		'reset-password',
+		'edit-details',
+		'look-up-details',
+		'arrange-series',
+		'duplicates',
+		'remove-title',
+		'undo-change',
+		'collections',
+		'hide-title',
+		'reading-settings',
+		'phone',
+		'opds',
+		'kobo',
+		'away-from-home',
+		'tailscale-sign-in',
+		'backups',
+		'update',
+		'plugins',
+		'doctor'
+	].map((name) => `/docs/how-to/${name}`)
 ];
 const sizes = { wide: { width: 1280, height: 900 }, phone: { width: 375, height: 812 }, narrow: { width: 320, height: 640 } };
 
@@ -111,10 +137,12 @@ test('a guide’s picture opens at full size, and closes with Escape back to whe
 });
 
 test('the docs’ contents mark the page being read, link to its headings, and fold above the text on a narrow screen', async ({ page, request }) => {
-	for (const [path, current] of [
-		['/docs', 'All Guides'],
-		['/docs/admin', 'Admin Home'],
-		['/docs/admin/types', 'Types']
+	for (const [path, current, shown] of [
+		['/docs', 'All Guides', 'Doctor'],
+		['/docs/admin', 'Admin Home', 'Doctor'],
+		['/docs/admin/types', 'Types', 'Doctor'],
+		['/docs/how-to/kobo', 'Sync a Kobo', 'Connect a Reading App'],
+		['/docs/start', 'Quick Start', 'Questions']
 	] as const) {
 		const served = await (await request.get(path)).text();
 		expect(served, path).not.toContain('<script');
@@ -123,13 +151,14 @@ test('the docs’ contents mark the page being read, link to its headings, and f
 		await page.goto(path);
 		const contents = page.getByRole('navigation', { name: 'Documentation' });
 		await expect(contents).toHaveCount(1);
-		await expect(contents.locator('summary')).toHaveText('Contents');
-		await expect(contents.locator('summary')).toBeHidden();
+		const summary = contents.locator('.all > summary');
+		await expect(summary).toHaveText('Contents');
+		await expect(summary).toBeHidden();
 		const marked = contents.locator('a[aria-current="page"]');
 		await expect(marked).toHaveCount(1);
 		await expect(marked).toHaveText(current);
 		await expect(marked).toBeVisible();
-		await expect(contents.getByRole('link', { name: 'Doctor', exact: true })).toBeVisible();
+		await expect(contents.getByRole('link', { name: shown, exact: true })).toBeVisible();
 
 		const headings = await page.locator('main .guide :is(h2, h3)').evaluateAll((all) => all.map((one) => one.id));
 		const linked = await contents
@@ -140,9 +169,8 @@ test('the docs’ contents mark the page being read, link to its headings, and f
 		for (const id of linked) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
 
 		await page.setViewportSize(sizes.phone);
-		const summary = contents.locator('summary');
 		await expect(summary).toBeVisible();
-		await expect(contents.locator('details')).not.toHaveAttribute('open');
+		await expect(contents.locator('.all')).not.toHaveAttribute('open');
 		await expect(marked).toBeHidden();
 		const box = await contents.boundingBox();
 		const text = await page.locator('main .sections').boundingBox();

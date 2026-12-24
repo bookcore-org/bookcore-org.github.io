@@ -1,14 +1,15 @@
-import { ADMIN_GROUPS, addressOf, contentsOf, guide } from '#lib/docs/guides.ts';
+import { ADMIN_GROUPS, HOW_TO_GROUPS, contentsOf, toldOf, type Group } from '#lib/docs/guides.ts';
 
-/** Each Admin page's guide by its title and opening sentence, in the groups of BookCore's Admin menu */
+/** Every guide by its title and opening sentence: Quick Start, the how-to guides and the Admin guides in their groups, and the questions */
 export const load = () => {
-	const told = (page: string) => {
-		const { title, description } = guide(page);
-		return { href: addressOf(page), title, description };
-	};
+	const grouped = (shelf: string, groups: Group[]) =>
+		groups.map(({ name, note, pages }) => ({ name, note, pages: pages.map((page) => toldOf(`${shelf}/${page}`)) }));
 	return {
 		contents: contentsOf(null),
-		home: told('home'),
-		groups: ADMIN_GROUPS.map(({ name, note, pages }) => ({ name, note, pages: pages.map(told) }))
+		start: toldOf('start'),
+		faq: toldOf('faq'),
+		home: toldOf('admin/home'),
+		howTo: grouped('how-to', HOW_TO_GROUPS),
+		groups: grouped('admin', ADMIN_GROUPS)
 	};
 };

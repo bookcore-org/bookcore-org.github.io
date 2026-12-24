@@ -7,25 +7,37 @@
 	let { data } = $props();
 </script>
 
+{#snippet grouped(groups: typeof data.groups)}
+	<ul class="groups">
+		{#each groups as group (group.name)}
+			<li>
+				<h3>{group.name}</h3>
+				<p class="note">{group.note}</p>
+				<ul>
+					{#each group.pages as page (page.href)}
+						<li><a href={page.href}>{page.title}</a><span>{page.description}</span></li>
+					{/each}
+				</ul>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <Page title={m.docs_title()} description={m.docs_description()}>
 	{#snippet side()}<DocsContents contents={data.contents} />{/snippet}
+	<Section id="start" heading={m.docs_start_h()} text={[m.docs_start_1()]}>
+		<p class="start"><a href={data.start.href}>{data.start.title}</a>: {data.start.description}</p>
+	</Section>
+	<Section id="how-to" heading={m.docs_howto_h()} text={[m.docs_howto_1()]}>
+		{@render grouped(data.howTo)}
+	</Section>
+	<Section id="questions" heading={m.docs_faq_h()} text={[m.docs_faq_1()]}>
+		<p class="start"><a href={data.faq.href}>{data.faq.title}</a>: {data.faq.description}</p>
+	</Section>
 	<Section id="admin" heading={m.docs_admin_h()} text={[m.docs_admin_1(), m.docs_admin_2()]}>
 		<p class="start"><a href={data.home.href}>{data.home.title}</a>: {data.home.description}</p>
-		<ul class="groups">
-			{#each data.groups as group (group.name)}
-				<li>
-					<h3>{group.name}</h3>
-					<p class="note">{group.note}</p>
-					<ul>
-						{#each group.pages as page (page.href)}
-							<li><a href={page.href}>{page.title}</a><span>{page.description}</span></li>
-						{/each}
-					</ul>
-				</li>
-			{/each}
-		</ul>
+		{@render grouped(data.groups)}
 	</Section>
-	<Section heading={m.docs_more_h()} text={[m.docs_more()]} />
 </Page>
 
 <style>

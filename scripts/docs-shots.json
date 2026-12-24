@@ -541,5 +541,494 @@
 				"number": 1
 			}
 		]
+	},
+	{
+		"name": "howto-edit-details",
+		"path": "/library/19",
+		"height": 860,
+		"viewport": 900,
+		"steps": [
+			{
+				"click": "button[aria-label^='More Actions']"
+			},
+			{
+				"click": "[role=menuitem]:text-is('Edit Details…')",
+				"pause": 1000
+			}
+		],
+		"marks": [
+			{
+				"selector": "#edit-title",
+				"number": 1
+			},
+			{
+				"selector": "button[aria-label='Lock title']",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "button:text-is('Save'):visible",
+				"number": 3,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-look-up-results",
+		"path": "/library/20",
+		"height": 700,
+		"viewport": 900,
+		"searches": [
+			"/metadata/search"
+		],
+		"steps": [
+			{
+				"click": "button[aria-label^='More Actions']"
+			},
+			{
+				"click": "[role=menuitem]:text-is('Look Up Details…')",
+				"pause": 1000
+			},
+			{
+				"select": "dialog[open] select",
+				"label": "Open Library"
+			},
+			{
+				"click": "dialog[open] button[type=submit]",
+				"pause": 9000
+			}
+		],
+		"blur": [
+			"dialog[open] li img, dialog[open] button img"
+		],
+		"marks": [
+			{
+				"selector": "dialog[open] select",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "dialog[open] button[type=submit]",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "dialog[open] button:has-text('The Modern Prometheus Mary Shelley 1818 · Open Library')",
+				"number": 3,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-look-up-choose",
+		"path": "/library/20",
+		"height": 1000,
+		"viewport": 1000,
+		"searches": [
+			"/metadata/search",
+			"/metadata/whole"
+		],
+		"steps": [
+			{
+				"click": "button[aria-label^='More Actions']"
+			},
+			{
+				"click": "[role=menuitem]:text-is('Look Up Details…')",
+				"pause": 1000
+			},
+			{
+				"select": "dialog[open] select",
+				"label": "Open Library"
+			},
+			{
+				"click": "dialog[open] button[type=submit]",
+				"pause": 9000
+			},
+			{
+				"click": "dialog[open] button:has-text('The Modern Prometheus Mary Shelley 1818 · Open Library')",
+				"pause": 4000
+			},
+			{
+				"click": "dialog[open] label:has-text('Published') input",
+				"pause": 500
+			}
+		],
+		"blur": [
+			"dialog[open] img"
+		],
+		"marks": [
+			{
+				"selector": "dialog[open] label:has-text('Published')",
+				"number": 1,
+				"pad": 6
+			},
+			{
+				"selector": "dialog[open] button:has-text('Save 1 Change')",
+				"number": 2,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-missing",
+		"path": "/admin/libraries",
+		"from": "#missing-heading",
+		"above": 24,
+		"height": 260,
+		"marks": [
+			{
+				"selector": "#missing-heading ~ * a[href='/library/1'], section:has(#missing-heading) a[href='/library/1']",
+				"number": 1,
+				"pad": 6
+			},
+			{
+				"selector": "button:text-is('Delete All Permanently')",
+				"number": 2,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-missing-delete",
+		"path": "/admin/libraries",
+		"viewport": 800,
+		"height": 800,
+		"keepScroll": true,
+		"steps": [
+			{
+				"scroll": "#missing-heading"
+			},
+			{
+				"click": "button:text-is('Delete All Permanently')",
+				"pause": 1000
+			}
+		],
+		"marks": [
+			{
+				"selector": "dialog[open]",
+				"number": 1,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-collection-new",
+		"path": "/collections",
+		"height": 520,
+		"steps": [
+			{
+				"click": "button:text-is('New collection')"
+			},
+			{
+				"fill": "input[aria-label='Name of the new collection']",
+				"text": "Bedtime Stories"
+			},
+			{
+				"click": "label:has-text('Share With Everyone')",
+				"pause": 400
+			}
+		],
+		"marks": [
+			{
+				"selector": "input[aria-label='Name of the new collection']",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "label:has-text('Share With Everyone')",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "button:text-is('Make')",
+				"number": 3,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-hidden",
+		"path": "/collections/hidden",
+		"height": 320,
+		"marks": [
+			{
+				"selector": "button:text-is('Show Again')",
+				"number": 1,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-hide",
+		"path": "/library/20",
+		"height": 800,
+		"keepScroll": true,
+		"steps": [
+			{
+				"click": "button[aria-label^='More Actions']",
+				"pause": 600
+			}
+		],
+		"marks": [
+			{
+				"selector": "[role=menuitem]:text-is('Hide')",
+				"number": 1,
+				"pad": 2
+			}
+		],
+		"viewport": 900
+	},
+	{
+		"name": "howto-collection-add",
+		"path": "/library/3",
+		"height": 900,
+		"steps": [
+			{
+				"click": "button[aria-label='Add to a collection']"
+			},
+			{
+				"fill": "input[role=combobox]",
+				"text": "Summ",
+				"pause": 700
+			}
+		],
+		"marks": [
+			{
+				"selector": "button[aria-label='Add to a collection']",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "input[role=combobox]",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "button:text-is('Save'):visible",
+				"number": 3,
+				"pad": 4
+			}
+		],
+		"viewport": 960
+	},
+	{
+		"name": "howto-reading-settings",
+		"path": "/settings",
+		"from": "#reading-heading",
+		"above": 24,
+		"height": 560,
+		"marks": [
+			{
+				"selector": "button:text-is('Sepia')",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "#reader-font-family",
+				"number": 2,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "howto-phone",
+		"path": "/account",
+		"from": "#phone-heading",
+		"above": 24,
+		"height": 440,
+		"searches": [
+			"/api/pairing"
+		],
+		"steps": [
+			{
+				"click": "button:text-is('Show a Sign-In Code')",
+				"pause": 1500
+			}
+		],
+		"blur": [
+			"#phone-heading ~ * img, #phone-heading ~ * svg, #phone-heading ~ * canvas, section:has(#phone-heading) img, section:has(#phone-heading) svg"
+		],
+		"marks": [
+			{
+				"selector": "[data-testid=pairing-code]",
+				"number": 1,
+				"pad": 6,
+				"side": "right"
+			},
+			{
+				"selector": "button:text-is('Advanced')",
+				"number": 2,
+				"pad": 4,
+				"side": "right"
+			}
+		]
+	},
+	{
+		"name": "howto-opds",
+		"path": "/account",
+		"from": "#apps-opds-opds",
+		"above": 16,
+		"height": 520,
+		"marks": [
+			{
+				"selector": "button[aria-label='Copy OPDS 1.2 (most apps)']",
+				"number": 1,
+				"pad": 4,
+				"side": "right"
+			},
+			{
+				"selector": "input[name=name] >> nth=1",
+				"number": 2,
+				"pad": 4,
+				"side": "left"
+			},
+			{
+				"selector": "button:text-is('Make App Password')",
+				"number": 3,
+				"pad": 4,
+				"side": "right"
+			}
+		]
+	},
+	{
+		"name": "howto-kobo",
+		"path": "/account",
+		"from": "#apps-kobo-kobo",
+		"above": 16,
+		"height": 520,
+		"marks": [
+			{
+				"selector": "section:has(#reading-apps-heading) input[name=name] >> nth=0",
+				"number": 1,
+				"pad": 4,
+				"side": "left"
+			},
+			{
+				"selector": "button:text-is('Make Link')",
+				"number": 2,
+				"pad": 4,
+				"side": "right"
+			},
+			{
+				"selector": "a[href='/settings/plugins/kobo/kobos']",
+				"number": 3,
+				"pad": 4,
+				"side": "right"
+			}
+		]
+	},
+	{
+		"name": "howto-kobos",
+		"path": "/settings/plugins/kobo/kobos",
+		"height": 560
+	},
+	{
+		"name": "howto-doctor-set-aside",
+		"path": "/admin/doctor",
+		"from": "h2:has-text('Set Aside')",
+		"above": 24,
+		"height": 300,
+		"steps": [
+			{
+				"wait": "h2:has-text('Set Aside')",
+				"pause": 2000
+			},
+			{
+				"click": "h2:has-text('Set Aside') button",
+				"pause": 1000
+			}
+		],
+		"marks": [
+			{
+				"selector": "button:text-is('Bring Back')",
+				"number": 1,
+				"pad": 4,
+				"side": "right"
+			}
+		]
+	},
+	{
+		"name": "howto-series",
+		"path": "/library/10",
+		"height": 860,
+		"viewport": 900,
+		"steps": [
+			{
+				"click": "button[aria-label^='More Actions']"
+			},
+			{
+				"click": "[role=menuitem]:text-is('Edit Details…')",
+				"pause": 1000
+			},
+			{
+				"click": "button[aria-label='Add series']"
+			},
+			{
+				"fill": "#series-dialog-name",
+				"text": "Scientific Romances"
+			},
+			{
+				"fill": "#series-dialog-number",
+				"text": "2",
+				"pause": 600
+			}
+		],
+		"marks": [
+			{
+				"selector": "button[aria-label='Add series']",
+				"number": 1,
+				"pad": 4,
+				"side": "left"
+			},
+			{
+				"selector": "#series-dialog-name",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "#series-dialog-number",
+				"number": 3,
+				"pad": 4,
+				"side": "right"
+			}
+		]
+	},
+	{
+		"name": "howto-plugin-switch",
+		"path": "/admin/plugins",
+		"from": "#plugin-opds-name",
+		"above": 20,
+		"height": 118,
+		"marks": [
+			{
+				"selector": "[aria-labelledby='plugin-opds-name']",
+				"number": 1,
+				"pad": 4,
+				"side": "left"
+			}
+		]
+	},
+	{
+		"name": "howto-reset-password",
+		"path": "/admin/users",
+		"height": 720,
+		"steps": [
+			{
+				"click": "button[aria-label='Edit sam']",
+				"pause": 600
+			}
+		],
+		"marks": [
+			{
+				"selector": "input[name=password]",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "button[type=submit]:text-is('Save')",
+				"number": 2,
+				"pad": 4
+			}
+		]
 	}
 ]

@@ -1,57 +1,8 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
-	import Page from '#lib/components/Page.svelte';
-	import Guide from '#lib/components/Guide.svelte';
-	import DocsContents from '#lib/components/DocsContents.svelte';
+	import GuidePage from '#lib/components/GuidePage.svelte';
 
 	let { data } = $props();
 </script>
 
-<Page title={data.guide.title} description={data.guide.description}>
-	{#snippet side()}<DocsContents contents={data.contents} />{/snippet}
-	<p class="up"><a href="/docs">{m.docs_back()}</a></p>
-	<Guide html={data.guide.html} />
-	{#if data.previous || data.next}
-		<nav aria-label={m.docs_admin_pages()} class="turn">
-			{#if data.previous}
-				<a href={data.previous.href} rel="prev"><span>{m.docs_previous()}</span> {data.previous.title}</a>
-			{/if}
-			{#if data.next}
-				<a href={data.next.href} rel="next" class="next"><span>{m.docs_next()}</span> {data.next.title}</a>
-			{/if}
-		</nav>
-	{/if}
-</Page>
-
-<style>
-	.up {
-		margin-top: -1.5rem;
-	}
-	/* On a wide screen the contents beside the text link to every guide */
-	@media (width >= 60rem) {
-		.up {
-			display: none;
-		}
-	}
-	.turn {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 1rem 2rem;
-		max-width: 50rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--line);
-	}
-	.turn a {
-		display: grid;
-		min-height: 2.75rem;
-	}
-	.turn span {
-		font-size: 1rem;
-		color: var(--soft);
-	}
-	.next {
-		margin-left: auto;
-		text-align: right;
-	}
-</style>
+<GuidePage {data} turn={m.docs_admin_pages()} />

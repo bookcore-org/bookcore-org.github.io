@@ -11,7 +11,9 @@
  * Home folders and a Mac's name always fail a picture.
  *
  * It only looks: once signed in, every request but GET and HEAD is refused before it leaves the browser, so nothing
- * on the server can be changed. Each picture is listed in scripts/docs-shots.json: the page, what to press first (a
+ * on the server can be changed. The one exception is a request a shot names in `searches`, for the demo BookCore: a
+ * search such as looking up a title's details, which is sent as POST but changes nothing, or a sign-in code for a
+ * phone, which expires by itself. Each picture is listed in scripts/docs-shots.json: the page, what to press first (a
  * menu or a dialog that only opens), the marks, and the part of the page to keep.
  */
 import { execFileSync } from 'node:child_process';
@@ -50,32 +52,45 @@ await page.locator('form[action="?/login"] input[name="password"]').fill(passwor
 await Promise.all([page.waitForURL((url) => !url.pathname.startsWith('/login')), page.locator('form[action="?/login"] button[type="submit"]').click()]);
 
 // From here on the browser may only ask, never change
+/** Requests a shot may send as POST, by the path they are sent to: searches, which change nothing, and the like */
+let searches = [];
 await context.route('**/*', (route) =>
-	['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort('blockedbyclient')
+	['GET', 'HEAD'].includes(route.request().method()) || searches.some((path) => new URL(route.request().url()).pathname.endsWith(path))
+		? route.continue()
+		: route.abort('blockedbyclient')
 );
 
 /** Draws a numbered mark around each element named, over the page, where the guide's text refers to it by number */
 async function mark(marks) {
 	const boxes = [];
-	for (const { selector, number, pad = 8 } of marks) {
+	for (const { selector, number, pad = 8, side = 'corner' } of marks) {
 		const found = page.locator(selector).first();
 		const box = await found.boundingBox();
 		if (!box) throw new Error(`Nothing shown at ${selector}`);
-		boxes.push({ ...box, number, pad });
+		boxes.push({ ...box, number, pad, side });
 	}
 	await page.evaluate((boxes) => {
 		const layer = document.createElement('div');
 		layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none';
 		document.body.append(layer);
-		for (const { x, y, width, height, number, pad } of boxes) {
-			const left = x + scrollX - pad;
-			const top = y + scrollY - pad;
+		// Over an open modal dialog, which no z-index reaches, the marks are a popover of their own, shown above it
+		const modal = document.querySelector('dialog:modal') !== null;
+		if (modal) {
+			layer.popover = 'manual';
+			layer.style.cssText += ';position:fixed;inset:0 auto auto 0;margin:0;padding:0;border:0;overflow:visible;background:none';
+			layer.showPopover();
+		}
+		for (const { x, y, width, height, number, pad, side } of boxes) {
+			const left = x + (modal ? 0 : scrollX) - pad;
+			const top = y + (modal ? 0 : scrollY) - pad;
 			const ring = document.createElement('div');
 			ring.style.cssText = `position:absolute;left:${left}px;top:${top}px;width:${width + 2 * pad}px;height:${height + 2 * pad}px;border:3px solid #ff9f1a;border-radius:6px;box-shadow:0 0 0 2px #111,inset 0 0 0 1px #111`;
 			const badge = document.createElement('div');
 			badge.textContent = String(number);
-			const across = Math.max(2, Math.min(left - 14, document.documentElement.scrollWidth - 32));
-			const down = Math.max(2, top - 14);
+			// The badge sits on the ring's top left corner, or, with side left or right, beside the ring, clear of the text
+			const beside = side === 'left' ? left - 36 : side === 'right' ? left + width + 2 * pad + 8 : left - 14;
+			const across = Math.max(2, Math.min(beside, document.documentElement.scrollWidth - 32));
+			const down = side === 'corner' ? Math.max(2, top - 14) : top + (height + 2 * pad) / 2 - 14;
 			badge.style.cssText = `position:absolute;left:${across}px;top:${down}px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#ff9f1a;color:#111;border:2px solid #111;font:700 16px/1 system-ui,sans-serif;box-shadow:0 0 0 2px #fff`;
 			layer.append(ring, badge);
 		}
@@ -134,8 +149,10 @@ for (const shot of shots) {
 	await page.addStyleTag({
 		content: `*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } ${ALWAYS}`
 	});
+	searches = shot.searches ?? [];
 	for (const step of shot.steps ?? []) {
 		if (step.click) await page.locator(step.click).first().click();
+		if (step.select) await page.locator(step.select).first().selectOption({ label: step.label });
 		if (step.fill) await page.locator(step.fill).first().fill(step.text);
 		if (step.wait) await page.locator(step.wait).first().waitFor();
 		if (step.scroll) await page.locator(step.scroll).first().scrollIntoViewIfNeeded();
@@ -161,7 +178,7 @@ for (const shot of shots) {
 	clip.height = Math.min(clip.height, full - clip.y);
 	const png = join(work, `${shot.name}.png`);
 	// A full-page picture resizes the window, which closes an open menu: one is taken from the window as it is
-	if (shot.keepScroll) clip.y -= await page.evaluate(() => scrollY);
+	if (shot.keepScroll && shot.from) clip.y -= await page.evaluate(() => scrollY);
 	await page.screenshot({ path: png, clip, fullPage: !shot.keepScroll });
 	const width = Math.round(clip.width * 2);
 	const height = Math.round(clip.height * 2);
