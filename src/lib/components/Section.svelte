@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { m } from '#lib/paraglide/messages.js';
+	import PlannedMark from './PlannedMark.svelte';
 	import Soon from './Soon.svelte';
 
 	let {
@@ -32,7 +32,7 @@
 		<ul>
 			{#each items as item (item)}
 				{#if typeof item === 'string'}<li>{item}</li>
-				{:else}<li class="draft line"><span class="draft-note">{m.draft_tag()}</span> {item.text}</li>{/if}
+				{:else}<li class="draft line">{item.text}<PlannedMark /></li>{/if}
 			{/each}
 		</ul>
 	{/if}

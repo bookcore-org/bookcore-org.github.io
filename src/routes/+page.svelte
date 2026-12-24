@@ -3,6 +3,8 @@
 	import Phones from '#lib/components/Phones.svelte';
 	import Picture from '#lib/components/Picture.svelte';
 	import Soon from '#lib/components/Soon.svelte';
+	import Planned from '#lib/components/Planned.svelte';
+	import PlannedMark from '#lib/components/PlannedMark.svelte';
 
 	const does = [
 		{ heading: m.home_container_h(), text: m.home_container() },
@@ -64,7 +66,7 @@
 				<li>
 					<h3>{heading}</h3>
 					<p>{text}</p>
-					{#if draft}<p class="draft line"><span class="draft-note">{m.draft_tag()}</span> {draft}</p>{/if}
+					{#if draft}<p class="draft line">{draft}<PlannedMark /></p>{/if}
 				</li>
 			{/each}
 		</ul>
@@ -92,6 +94,7 @@
 		<Phones />
 		<p class="on"><a href="/apps">{m.home_app_link()}</a></p>
 	</section>
+	<Planned />
 </div>
 
 <style>

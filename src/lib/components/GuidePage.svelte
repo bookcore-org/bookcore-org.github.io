@@ -3,6 +3,7 @@
 	import Page from '#lib/components/Page.svelte';
 	import Guide from '#lib/components/Guide.svelte';
 	import DocsContents from '#lib/components/DocsContents.svelte';
+	import Planned from '#lib/components/Planned.svelte';
 	import type { GuideData } from '#lib/docs/guides.ts';
 
 	/** A guide with the docs' contents beside it, and links to the guides before and after it in its part */
@@ -23,6 +24,7 @@
 			{/if}
 		</nav>
 	{/if}
+	{#if data.guide.planned}<Planned />{/if}
 </Page>
 
 <style>

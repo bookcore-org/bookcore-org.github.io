@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Planned from '#lib/components/Planned.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import Page from '#lib/components/Page.svelte';
 	import Section from '#lib/components/Section.svelte';
@@ -62,4 +63,5 @@
 		heading={m.f_everyone_h()}
 		items={[m.f_everyone_1(), m.f_everyone_2(), m.f_everyone_3(), m.f_everyone_4()]}
 	/>
+	<Planned />
 </Page>

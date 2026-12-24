@@ -9,12 +9,13 @@ export interface Heading {
 	under: Heading[];
 }
 
-/** A guide made into HTML: its title, its opening sentence, its ## headings (each with its ### headings) and its body */
+/** A guide made into HTML: its title, its opening sentence, its ## headings (each with its ### headings), its body, and whether it has parts marked DRAFT */
 export interface Guide {
 	title: string;
 	description: string;
 	sections: Heading[];
 	html: string;
+	planned: boolean;
 }
 
 /** The size each picture was taken at, by its name */
@@ -65,8 +66,8 @@ function figure(name: string, alt: string, caption: string): string {
 const DRAFT_START = /^::: draft$/gm;
 const DRAFT_END = /^:::$/gm;
 
-/** A part BookCore doesn't have yet: marked DRAFT across it, with a note saying so */
-const draftStart = () => `<div class="draft"><p class="draft-note">${escape(m.docs_draft_note())}</p>`;
+/** A part BookCore doesn't have yet: marked DRAFT across it, with a * linking to the note at the end of the page */
+const draftStart = () => `<div class="draft"><a class="planned-ref" href="#planned" aria-label="${escape(m.planned_ref())}">*</a>`;
 
 /** A picture on a line of its own: ![What it shows](name "Caption") */
 const PICTURE = /^!\[([^\]]+)\]\(([a-z0-9-]+) "([^"]+)"\)$/gm;
@@ -108,5 +109,5 @@ export function render(text: string): Guide {
 		.replace(/<p>PICTURE(\d+)<\/p>/g, (_: string, index: string) => pictures[Number(index)])
 		.replaceAll('<p>DRAFTSTART</p>', draftStart())
 		.replaceAll('<p>DRAFTEND</p>', '</div>');
-	return { title, description, sections, html };
+	return { title, description, sections, html, planned: marked.match(DRAFT_START) !== null };
 }
