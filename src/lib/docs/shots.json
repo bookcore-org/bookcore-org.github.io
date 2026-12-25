@@ -159,6 +159,14 @@
 		"width": 2560,
 		"height": 1200
 	},
+	"reader-pdf": {
+		"width": 2560,
+		"height": 1600
+	},
+	"reader-search": {
+		"width": 2560,
+		"height": 1240
+	},
 	"reading-defaults": {
 		"width": 2560,
 		"height": 2000

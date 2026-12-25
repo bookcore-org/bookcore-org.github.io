@@ -1030,5 +1030,163 @@
 				"pad": 4
 			}
 		]
+	},
+	{
+		"name": "reader-book",
+		"path": "/reader/22",
+		"height": 800,
+		"steps": [
+			{
+				"click": "button[aria-label='Contents']",
+				"pause": 800
+			},
+			{
+				"click": "[role=dialog] :text-is('I: At the Admiral Benbow')",
+				"pause": 2500
+			}
+		],
+		"marks": [
+			{
+				"selector": "button[aria-label='Contents']",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='Search in Book']",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='Highlights and Notes']",
+				"number": 3,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='Reading Settings']",
+				"number": 4,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='More Actions']",
+				"number": 5,
+				"pad": 4
+			},
+			{
+				"selector": "[role=group] form input",
+				"number": 6,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='Larger text']",
+				"number": 7,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "reader-search",
+		"path": "/reader/22",
+		"height": 620,
+		"steps": [
+			{
+				"key": "f",
+				"pause": 800
+			},
+			{
+				"fill": "[role=search] input",
+				"text": "treasure"
+			},
+			{
+				"key": "Enter",
+				"pause": 3000
+			}
+		],
+		"marks": [
+			{
+				"selector": "[role=search] input",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "[role=dialog] [role=status] + *",
+				"number": 2,
+				"pad": 4,
+				"side": "right"
+			}
+		]
+	},
+	{
+		"name": "reader-highlight",
+		"path": "/reader/22",
+		"height": 800,
+		"steps": [
+			{
+				"click": "button[aria-label='Contents']",
+				"pause": 800
+			},
+			{
+				"click": "[role=dialog] :text-is('I: At the Admiral Benbow')",
+				"pause": 2500
+			},
+			{
+				"dragText": "Squire Trelawney, Doctor Livesey",
+				"pause": 1200
+			}
+		],
+		"marks": [
+			{
+				"selector": "[role=toolbar] > div:first-child > div:first-child",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "[role=toolbar] > div:first-child > div:nth-child(2)",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "[role=toolbar] > div:nth-child(2)",
+				"number": 3,
+				"pad": 4
+			},
+			{
+				"selector": "[role=toolbar] button:text-is('Save')",
+				"number": 4,
+				"pad": 4
+			}
+		]
+	},
+	{
+		"name": "reader-pdf",
+		"path": "/reader/3",
+		"height": 800,
+		"steps": [
+			{
+				"click": "button[aria-label='Pages']",
+				"pause": 3500
+			}
+		],
+		"marks": [
+			{
+				"selector": "[role=group] form input",
+				"number": 1,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='Zoom in']",
+				"number": 2,
+				"pad": 4
+			},
+			{
+				"selector": "button:text-is('Fit width')",
+				"number": 3,
+				"pad": 4
+			},
+			{
+				"selector": "button[aria-label='Pages']",
+				"number": 4,
+				"pad": 4
+			}
+		]
 	}
 ]

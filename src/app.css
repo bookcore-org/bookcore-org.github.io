@@ -127,3 +127,34 @@ a:hover {
 .draft.line {
 	padding-right: 1.6rem;
 }
+
+/* Links that look like buttons, side by side: the main way on, and the others */
+.ways {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+.ways a {
+	padding: 0.6rem 1.25rem;
+	border: 1px solid var(--accent);
+	border-radius: 4px;
+	font-weight: 600;
+	text-decoration: none;
+}
+.ways .main {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.ways .main:hover {
+	background: var(--accent-hover);
+	color: var(--on-accent);
+}
+.ways .other {
+	border-color: #8a8a8a;
+	color: var(--text);
+}
+.ways .other:hover {
+	background: var(--rail);
+	color: #fff;
+}

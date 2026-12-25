@@ -5,6 +5,9 @@
 </script>
 
 <Page title={m.install_title()} description={m.install_description()} soon>
+	<Section heading={m.install_try_h()} text={[m.install_try()]}>
+		<div class="ways"><a class="other" href="/demo">{m.home_demo()}</a></div>
+	</Section>
 	<Section
 		heading={m.install_need_h()}
 		items={[m.install_need_1(), m.install_need_2(), m.install_need_3()]}

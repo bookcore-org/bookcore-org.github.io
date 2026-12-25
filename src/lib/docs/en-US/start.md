@@ -4,6 +4,8 @@ Install BookCore with Docker, make the first account, add a library, and set up 
 
 BookCore isn’t ready to download yet. From its first release, it comes as a ready-made image, `ghcr.io/bookcore-org/bookcore`; until then, you can build it from its code. You need a computer that stays on, such as a home server, a mini PC or a NAS, with [Docker](https://docs.docker.com/get-docker/) and Compose (Docker Desktop has both).
 
+To see it first, without installing anything, try the [demo](https://demo.bookcore.org): sign in with the name `demo` and the password `demo`.
+
 ::: draft
 
 ## Get BookCore

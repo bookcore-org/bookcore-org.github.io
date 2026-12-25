@@ -156,6 +156,43 @@ for (const shot of shots) {
 		if (step.fill) await page.locator(step.fill).first().fill(step.text);
 		if (step.wait) await page.locator(step.wait).first().waitFor();
 		if (step.scroll) await page.locator(step.scroll).first().scrollIntoViewIfNeeded();
+		if (step.key) await page.keyboard.press(step.key);
+		// Selects text by dragging across it, as a reader does: across the words given, or from [x, y] to [x, y]
+		if (step.dragText) {
+			// The reader's pages are drawn in shadow roots, so those are looked in too, for the first shown on screen
+			step.drag = await page.evaluate((words) => {
+				const find = (root) => {
+					const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+					for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+						if (node.nodeType === Node.ELEMENT_NODE) {
+							const inner = node.shadowRoot && find(node.shadowRoot);
+							if (inner) return inner;
+							continue;
+						}
+						const at = node.textContent.indexOf(words);
+						if (at < 0) continue;
+						const range = document.createRange();
+						range.setStart(node, at);
+						range.setEnd(node, at + words.length);
+						const box = range.getBoundingClientRect();
+						if (box.width === 0 || box.right < 0 || box.left > innerWidth) continue;
+						const y = box.top + box.height / 2;
+						return [[box.left + 1, y], [box.right - 1, y]];
+					}
+					return null;
+				};
+				const found = find(document.body);
+				if (!found) throw new Error(`No text shown reads ${words}`);
+				return found;
+			}, step.dragText);
+		}
+		if (step.drag) {
+			const [[fromX, fromY], [toX, toY]] = step.drag;
+			await page.mouse.move(fromX, fromY);
+			await page.mouse.down();
+			await page.mouse.move(toX, toY, { steps: 12 });
+			await page.mouse.up();
+		}
 		await page.waitForTimeout(step.pause ?? 300);
 	}
 	// A full-page picture is taken from the top; a menu that closes on scrolling is shot where it opened

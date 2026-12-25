@@ -49,6 +49,7 @@
 	<div class="ways">
 		<a class="main" href="/features">{m.home_see()}</a>
 		<a class="other" href="/install">{m.home_install()}</a>
+		<a class="other" href="/demo">{m.home_demo()}</a>
 	</div>
 </div>
 
@@ -112,35 +113,6 @@
 		margin-top: 0.9rem;
 		font-size: 1.3rem;
 		line-height: 1.45;
-	}
-	.ways {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.75rem;
-	}
-	.ways a {
-		padding: 0.6rem 1.25rem;
-		border: 1px solid var(--accent);
-		border-radius: 4px;
-		font-weight: 600;
-		text-decoration: none;
-	}
-	.main {
-		background: var(--accent);
-		color: var(--on-accent);
-	}
-	.main:hover {
-		background: var(--accent-hover);
-		color: var(--on-accent);
-	}
-	.ways .other {
-		border-color: #8a8a8a;
-		color: var(--text);
-	}
-	.ways .other:hover {
-		background: var(--rail);
-		color: #fff;
 	}
 	.idea {
 		max-width: 46rem;
