@@ -4,21 +4,39 @@
 	import Plugins from '#lib/components/Plugins.svelte';
 	import Section from '#lib/components/Section.svelte';
 
+	const p = (name: string, text: string) => ({ name, text });
 	const included = [
-		{ name: m.plugins_with_books_h(), text: m.plugins_with_books() },
-		{ name: m.plugins_with_comics_h(), text: m.plugins_with_comics() },
-		{ name: m.plugins_with_cbr_h(), text: m.plugins_with_cbr() },
-		{ name: m.plugins_with_panels_h(), text: m.plugins_with_panels() },
-		{ name: m.plugins_with_games_h(), text: m.plugins_with_games() },
-		{ name: m.plugins_with_details_h(), text: m.plugins_with_details() },
-		{ name: m.plugins_with_describe_h(), text: m.plugins_with_describe() },
-		{ name: m.plugins_with_lineart_h(), text: m.plugins_with_lineart() },
-		{ name: m.plugins_with_ocr_h(), text: m.plugins_with_ocr() },
-		{ name: m.plugins_with_codes_h(), text: m.plugins_with_codes() },
-		{ name: m.plugins_with_markdown_h(), text: m.plugins_with_markdown() },
-		{ name: m.plugins_with_opds_h(), text: m.plugins_with_opds() },
-		{ name: m.plugins_with_kobo_h(), text: m.plugins_with_kobo() },
-		{ name: m.plugins_with_import_h(), text: m.plugins_with_import() }
+		{
+			name: m.plugins_group_files(),
+			plugins: [
+				p(m.plugins_with_books_h(), m.plugins_with_books()),
+				p(m.plugins_with_comics_h(), m.plugins_with_comics()),
+				p(m.plugins_with_cbr_h(), m.plugins_with_cbr()),
+				p(m.plugins_with_markdown_h(), m.plugins_with_markdown()),
+				p(m.plugins_with_games_h(), m.plugins_with_games())
+			]
+		},
+		{
+			name: m.plugins_group_reading(),
+			plugins: [
+				p(m.plugins_with_panels_h(), m.plugins_with_panels()),
+				p(m.plugins_with_describe_h(), m.plugins_with_describe()),
+				p(m.plugins_with_lineart_h(), m.plugins_with_lineart()),
+				p(m.plugins_with_ocr_h(), m.plugins_with_ocr()),
+				p(m.plugins_with_codes_h(), m.plugins_with_codes())
+			]
+		},
+		{
+			name: m.plugins_group_details(),
+			plugins: [
+				p(m.plugins_with_details_h(), m.plugins_with_details()),
+				p(m.plugins_with_import_h(), m.plugins_with_import())
+			]
+		},
+		{
+			name: m.plugins_group_apps(),
+			plugins: [p(m.plugins_with_opds_h(), m.plugins_with_opds()), p(m.plugins_with_kobo_h(), m.plugins_with_kobo())]
+		}
 	];
 	const planned = [
 		{ name: m.plugins_plan_catalog_h(), text: m.plugins_plan_catalog() },
@@ -30,10 +48,10 @@
 
 <Page title={m.plugins_title()} description={m.plugins_description()}>
 	<Section heading={m.plugins_with_h()} text={[m.plugins_with()]}>
-		<Plugins plugins={included} />
+		<Plugins groups={included} />
 	</Section>
 	<Section heading={m.plugins_plan_h()} text={[m.plugins_plan()]}>
-		<Plugins plugins={planned} />
+		<Plugins groups={[{ plugins: planned }]} />
 	</Section>
 	<Section
 		heading={m.plugins_write_h()}
