@@ -61,6 +61,13 @@
 	header {
 		background: var(--bar);
 	}
+	@media (width >= 64rem) {
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 10;
+		}
+	}
 	.bar {
 		display: flex;
 		flex-wrap: wrap;

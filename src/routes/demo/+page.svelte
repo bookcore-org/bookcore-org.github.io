@@ -7,7 +7,7 @@
 <Page title={m.demo_title()} description={m.demo_description()}>
 	<Section heading={m.demo_open_h()} text={[m.demo_open()]}>
 		<div class="ways">
-			<a class="main" href="https://demo.bookcore.org">{m.demo_open_link()}</a>
+			<a class="main" href="https://demo.bookcore.org" target="_blank" rel="noopener">{m.demo_open_link()}<span class="unseen">{m.opens_new_tab()}</span></a>
 		</div>
 		<p><a href="/docs/how-to/read">{m.demo_read_guides()}</a></p>
 	</Section>

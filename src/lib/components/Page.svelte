@@ -118,7 +118,7 @@
 		}
 		.with-rail nav {
 			position: sticky;
-			top: 1.5rem;
+			top: calc(var(--header) + 1.5rem);
 		}
 	}
 </style>

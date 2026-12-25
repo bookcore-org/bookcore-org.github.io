@@ -169,8 +169,8 @@
 	@media (width >= 60rem) {
 		.contents {
 			position: sticky;
-			top: 1.5rem;
-			max-height: calc(100vh - 3rem);
+			top: calc(var(--header) + 1.5rem);
+			max-height: calc(100vh - var(--header) - 3rem);
 			overflow-y: auto;
 		}
 		.all > summary {

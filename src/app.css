@@ -28,8 +28,18 @@
 *::after {
 	box-sizing: border-box;
 }
+/* How much of the top the menu bar covers: it stays on screen only where it fits on one line */
+:root {
+	--header: 0rem;
+}
+@media (width >= 64rem) {
+	:root {
+		--header: 3.75rem;
+	}
+}
 html {
-	scroll-padding-top: 1.5rem;
+	/* So that a heading jumped to, or anything focused, is never under the menu bar */
+	scroll-padding-top: calc(var(--header) + 1.5rem);
 }
 body {
 	margin: 0;
@@ -157,4 +167,14 @@ a:hover {
 .ways .other:hover {
 	background: var(--rail);
 	color: #fff;
+}
+
+/* Read by screen readers, and not shown */
+.unseen {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
